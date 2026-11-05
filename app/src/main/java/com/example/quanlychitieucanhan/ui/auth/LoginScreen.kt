@@ -1,7 +1,6 @@
 package com.example.quanlychitieucanhan.ui.auth
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
@@ -18,10 +17,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.quanlychitieucanhan.R
 import com.example.quanlychitieucanhan.viewmodel.AuthViewModel
+import com.example.quanlychitieucanhan.viewmodel.LoginState
 
 @Composable
 fun LoginScreen(
@@ -30,19 +31,61 @@ fun LoginScreen(
     onNavigateToRegister: () -> Unit,
     onNavigateToForgotPassword: () -> Unit
 ) {
-    var username by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
-    var rememberMe by remember { mutableStateOf(false) }
+    var username        by remember { mutableStateOf("") }
+    var password        by remember { mutableStateOf("") }
+    var rememberMe      by remember { mutableStateOf(false) }
     var passwordVisible by remember { mutableStateOf(false) }
 
-    val primaryLightBlue = Color(0xFF4A90E2) // Màu xanh biển chủ đạo
+    val loginState by viewModel.loginState.collectAsState()
+    val isLoading  = loginState is LoginState.Loading
 
-    Surface(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color.White),
-        color = Color.White
-    ) {
+    // Lỗi thông thường (sai mật khẩu, thiếu thông tin...)
+    val errorMessage = (loginState as? LoginState.Error)?.message
+
+    // Tài khoản chưa tồn tại → hiện dialog gợi ý đăng ký
+    val userNotFound = loginState as? LoginState.UserNotFound
+
+    val primaryBlue = Color(0xFF4A90E2)
+
+    // Dialog gợi ý đăng ký
+    if (userNotFound != null) {
+        AlertDialog(
+            onDismissRequest = { viewModel.resetState() },
+            title = {
+                Text(
+                    text = "Tài khoản chưa có",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 18.sp
+                )
+            },
+            text = {
+                Text(
+                    text = "Tài khoản \"${userNotFound.username}\" chưa được đăng ký.\n\nBạn có muốn tạo tài khoản mới không?",
+                    fontSize = 14.sp,
+                    color = Color.DarkGray,
+                    textAlign = TextAlign.Center
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        viewModel.resetState()
+                        onNavigateToRegister()
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = primaryBlue)
+                ) {
+                    Text("Đăng ký ngay", fontWeight = FontWeight.Bold)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { viewModel.resetState() }) {
+                    Text("Huỷ", color = Color.Gray)
+                }
+            }
+        )
+    }
+
+    Surface(modifier = Modifier.fillMaxSize(), color = Color.White) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -50,57 +93,58 @@ fun LoginScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            // 1. Hình ảnh con heo tiết kiệm ở trên cùng
+            // Logo
             Image(
-                painter = painterResource(id = R.drawable.ic_piggy_bank),
+                painter            = painterResource(id = R.drawable.ic_piggy_bank),
                 contentDescription = "Logo heo tiết kiệm",
-                modifier = Modifier.size(110.dp)
+                modifier           = Modifier.size(110.dp)
             )
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // 2. Tiêu đề "Chào mừng quay lại"
             Text(
-                text = "Chào mừng quay lại",
-                fontSize = 24.sp,
+                text       = "Chào mừng quay lại",
+                fontSize   = 24.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.Black
+                color      = Color.Black
             )
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            // 3. Trường Tên
+            // Tên đăng nhập
             Column(modifier = Modifier.fillMaxWidth()) {
-                Text(text = "Tên", fontSize = 14.sp, color = Color.Gray)
+                Text(text = "Tên đăng nhập", fontSize = 14.sp, color = Color.Gray)
                 Spacer(modifier = Modifier.height(4.dp))
                 OutlinedTextField(
-                    value = username,
-                    onValueChange = { username = it },
-                    placeholder = { Text("Nhập tên của bạn", color = Color.LightGray) },
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = MaterialTheme.shapes.medium,
-                    singleLine = true,
+                    value         = username,
+                    onValueChange = { username = it; viewModel.resetState() },
+                    placeholder   = { Text("Nhập tên đăng nhập", color = Color.LightGray) },
+                    modifier      = Modifier.fillMaxWidth(),
+                    shape         = MaterialTheme.shapes.medium,
+                    singleLine    = true,
+                    enabled       = !isLoading,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
                     colors = OutlinedTextFieldDefaults.colors(
                         unfocusedBorderColor = Color.LightGray,
-                        focusedBorderColor = primaryLightBlue
+                        focusedBorderColor   = primaryBlue
                     )
                 )
             }
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // 4. Trường Mật khẩu
+            // Mật khẩu
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text(text = "Mật khẩu", fontSize = 14.sp, color = Color.Gray)
                 Spacer(modifier = Modifier.height(4.dp))
                 OutlinedTextField(
-                    value = password,
-                    onValueChange = { password = it },
-                    placeholder = { Text("Nhập mật khẩu", color = Color.LightGray) },
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = MaterialTheme.shapes.medium,
-                    singleLine = true,
+                    value         = password,
+                    onValueChange = { password = it; viewModel.resetState() },
+                    placeholder   = { Text("Nhập mật khẩu", color = Color.LightGray) },
+                    modifier      = Modifier.fillMaxWidth(),
+                    shape         = MaterialTheme.shapes.medium,
+                    singleLine    = true,
+                    enabled       = !isLoading,
                     visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                     trailingIcon = {
@@ -111,67 +155,90 @@ fun LoginScreen(
                     },
                     colors = OutlinedTextFieldDefaults.colors(
                         unfocusedBorderColor = Color.LightGray,
-                        focusedBorderColor = primaryLightBlue
+                        focusedBorderColor   = primaryBlue
                     )
                 )
             }
 
             Spacer(modifier = Modifier.height(4.dp))
 
-            // 5. Ghi nhớ & Quên mật khẩu
+            // Ghi nhớ & Quên mật khẩu
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier            = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment   = Alignment.CenterVertically
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(
-                        checked = rememberMe,
+                        checked       = rememberMe,
                         onCheckedChange = { rememberMe = it },
-                        colors = CheckboxDefaults.colors(checkedColor = primaryLightBlue)
+                        enabled       = !isLoading,
+                        colors        = CheckboxDefaults.colors(checkedColor = primaryBlue)
                     )
                     Text(text = "Ghi nhớ", fontSize = 14.sp, color = Color.DarkGray)
                 }
-
                 Text(
-                    text = "Quên mật khẩu?",
-                    fontSize = 14.sp,
-                    color = primaryLightBlue,
+                    text       = "Quên mật khẩu?",
+                    fontSize   = 14.sp,
+                    color      = primaryBlue,
                     fontWeight = FontWeight.Medium,
-                    modifier = Modifier.clickable { onNavigateToForgotPassword() }
+                    modifier   = Modifier.clickable(enabled = !isLoading) { onNavigateToForgotPassword() }
                 )
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            // Thông báo lỗi (sai mật khẩu, bỏ trống...)
+            if (errorMessage != null) {
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text     = errorMessage,
+                    color    = Color(0xFFE53935),
+                    fontSize = 13.sp,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
 
-            // 6. Nút Đăng nhập màu xanh biển nhạt
+            Spacer(modifier = Modifier.height(20.dp))
+
+            // Nút Đăng nhập
             Button(
                 onClick = {
                     viewModel.login(username, password) { isAdmin ->
                         onNavigateToHome(isAdmin)
                     }
                 },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(50.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = primaryLightBlue),
+                modifier = Modifier.fillMaxWidth().height(50.dp),
+                enabled  = !isLoading,
+                colors   = ButtonDefaults.buttonColors(
+                    containerColor         = primaryBlue,
+                    disabledContainerColor = primaryBlue.copy(alpha = 0.5f)
+                ),
                 shape = MaterialTheme.shapes.medium
             ) {
-                Text(text = "Đăng nhập", fontSize = 16.sp, color = Color.White, fontWeight = FontWeight.Bold)
+                if (isLoading) {
+                    CircularProgressIndicator(
+                        color       = Color.White,
+                        modifier    = Modifier.size(22.dp),
+                        strokeWidth = 2.5.dp
+                    )
+                } else {
+                    Text(
+                        text       = "Đăng nhập",
+                        fontSize   = 16.sp,
+                        color      = Color.White,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // 7. Đăng ký tài khoản mới
             Text(
-                text = "Đăng ký tài khoản mới",
-                fontSize = 14.sp,
-                color = primaryLightBlue,
+                text       = "Đăng ký tài khoản mới",
+                fontSize   = 14.sp,
+                color      = primaryBlue,
                 fontWeight = FontWeight.Medium,
-                modifier = Modifier.clickable { onNavigateToRegister() }
+                modifier   = Modifier.clickable(enabled = !isLoading) { onNavigateToRegister() }
             )
-
-            // Đã lược bỏ hoàn toàn phần "Hoặc đăng nhập với" và các nút mạng xã hội ở dưới.
         }
     }
 }

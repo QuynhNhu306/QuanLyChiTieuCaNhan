@@ -40,7 +40,12 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
                 _loginState.value = LoginState.Success
                 onNavigate(user.role == "ADMIN")
             } else {
-                _loginState.value = LoginState.Error("Tên đăng nhập hoặc mật khẩu không đúng")
+                // Kiểm tra username có tồn tại không để hiện thông báo phù hợp
+                val userExists = repository.findByUsername(username.trim()) != null
+                _loginState.value = if (userExists)
+                    LoginState.Error("Mật khẩu không đúng")
+                else
+                    LoginState.UserNotFound(username.trim())
             }
         }
     }
@@ -97,8 +102,9 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
 }
 
 sealed class LoginState {
-    object Idle : LoginState()
+    object Idle    : LoginState()
     object Loading : LoginState()
     object Success : LoginState()
-    data class Error(val message: String) : LoginState()
+    data class Error(val message: String)         : LoginState()
+    data class UserNotFound(val username: String) : LoginState() // tài khoản chưa tồn tại
 }

@@ -211,9 +211,15 @@ fun AppNavigation() {
         ) { backStack ->
             val userId = backStack.arguments?.getInt("userId") ?: 0
             ProfileScreen(
-                userId    = userId,
-                viewModel = profileViewModel,
-                onBack    = { navController.popBackStack() }
+                userId           = userId,
+                viewModel        = profileViewModel,
+                onBack           = { navController.popBackStack() },
+                onAccountDeleted = {
+                    authViewModel.logout()
+                    navController.navigate(Screen.Login.route) {
+                        popUpTo(0) { inclusive = true }
+                    }
+                }
             )
         }
 
