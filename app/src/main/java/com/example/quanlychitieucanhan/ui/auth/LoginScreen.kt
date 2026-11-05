@@ -30,7 +30,7 @@ fun LoginScreen(
     onNavigateToRegister: () -> Unit,
     onNavigateToForgotPassword: () -> Unit
 ) {
-    var email by remember { mutableStateOf("") }
+    var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var rememberMe by remember { mutableStateOf(false) }
     var passwordVisible by remember { mutableStateOf(false) }
@@ -69,18 +69,18 @@ fun LoginScreen(
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            // 3. Trường Email
+            // 3. Trường Tên
             Column(modifier = Modifier.fillMaxWidth()) {
-                Text(text = "Email", fontSize = 14.sp, color = Color.Gray)
+                Text(text = "Tên", fontSize = 14.sp, color = Color.Gray)
                 Spacer(modifier = Modifier.height(4.dp))
                 OutlinedTextField(
-                    value = email,
-                    onValueChange = { email = it },
-                    placeholder = { Text("Nhập email của bạn", color = Color.LightGray) },
+                    value = username,
+                    onValueChange = { username = it },
+                    placeholder = { Text("Nhập tên của bạn", color = Color.LightGray) },
                     modifier = Modifier.fillMaxWidth(),
                     shape = MaterialTheme.shapes.medium,
                     singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
                     colors = OutlinedTextFieldDefaults.colors(
                         unfocusedBorderColor = Color.LightGray,
                         focusedBorderColor = primaryLightBlue
@@ -147,7 +147,7 @@ fun LoginScreen(
             // 6. Nút Đăng nhập màu xanh biển nhạt
             Button(
                 onClick = {
-                    viewModel.login(email, password) { isAdmin ->
+                    viewModel.login(username, password) { isAdmin ->
                         onNavigateToHome(isAdmin)
                     }
                 },

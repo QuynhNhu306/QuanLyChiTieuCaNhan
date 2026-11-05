@@ -1,36 +1,98 @@
 package com.example.quanlychitieucanhan.viewmodel
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.quanlychitieucanhan.data.database.AppDatabase
+import com.example.quanlychitieucanhan.data.entity.User
+import com.example.quanlychitieucanhan.data.repository.UserRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import java.security.MessageDigest
 
-class AuthViewModel : ViewModel() {
+class AuthViewModel(application: Application) : AndroidViewModel(application) {
+
+    private val repository: UserRepository = UserRepository(
+        AppDatabase.getInstance(application).userDao()
+    )
 
     private val _loginState = MutableStateFlow<LoginState>(LoginState.Idle)
     val loginState: StateFlow<LoginState> = _loginState.asStateFlow()
 
-    fun login(email: String, pass: String, onNavigate: (Boolean) -> Unit) {
-        if (email.isBlank() || pass.isBlank()) {
+    // Lưu thông tin user đang đăng nhập
+    private val _currentUser = MutableStateFlow<User?>(null)
+    val currentUser: StateFlow<User?> = _currentUser.asStateFlow()
+
+    fun login(username: String, password: String, onNavigate: (Boolean) -> Unit) {
+        if (username.isBlank() || password.isBlank()) {
             _loginState.value = LoginState.Error("Vui lòng điền đầy đủ thông tin")
             return
         }
 
         viewModelScope.launch {
             _loginState.value = LoginState.Loading
-
-            // Giả lập độ trễ mạng/xử lý database (0.5 giây)
-            kotlinx.coroutines.delay(500)
-
-            _loginState.value = LoginState.Success
-
-            // Logic tạm thời để test:
-            // Nếu email chứa chữ "admin", chuyển sang trang Admin, ngược lại vào User.
-            val isAdmin = email.contains("admin", ignoreCase = true)
-            onNavigate(isAdmin)
+            val passwordHash = md5(password)
+            val user = repository.login(username.trim(), passwordHash)
+            if (user != null) {
+                _currentUser.value = user
+                _loginState.value = LoginState.Success
+                onNavigate(user.role == "ADMIN")
+            } else {
+                _loginState.value = LoginState.Error("Tên đăng nhập hoặc mật khẩu không đúng")
+            }
         }
+    }
+
+    fun register(
+        username: String,
+        password: String,
+        displayName: String,
+        onSuccess: () -> Unit,
+        onError: (String) -> Unit
+    ) {
+        if (username.isBlank() || password.isBlank() || displayName.isBlank()) {
+            onError("Vui lòng điền đầy đủ thông tin")
+            return
+        }
+        if (password.length < 6) {
+            onError("Mật khẩu phải có ít nhất 6 ký tự")
+            return
+        }
+
+        viewModelScope.launch {
+            val existing = repository.findByUsername(username.trim())
+            if (existing != null) {
+                onError("Tên đăng nhập đã tồn tại")
+                return@launch
+            }
+            repository.register(
+                User(
+                    username = username.trim(),
+                    passwordHash = md5(password),
+                    displayName = displayName.trim(),
+                    role = "USER"
+                )
+            )
+            onSuccess()
+        }
+    }
+
+    fun logout() {
+        _currentUser.value = null
+        _loginState.value = LoginState.Idle
+    }
+
+    fun resetState() {
+        _loginState.value = LoginState.Idle
+    }
+
+    // Hash MD5 đơn giản — đủ dùng cho app local
+    private fun md5(input: String): String {
+        val md = MessageDigest.getInstance("MD5")
+        return md.digest(input.toByteArray())
+            .joinToString("") { "%02x".format(it) }
     }
 }
 
