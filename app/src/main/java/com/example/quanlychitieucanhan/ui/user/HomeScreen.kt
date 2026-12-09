@@ -20,24 +20,28 @@ import androidx.compose.ui.unit.sp
 import com.example.quanlychitieucanhan.data.entity.Transaction
 import com.example.quanlychitieucanhan.ui.common.TransactionItem
 import com.example.quanlychitieucanhan.ui.common.formatCurrency
+import com.example.quanlychitieucanhan.viewmodel.NotificationViewModel
 import com.example.quanlychitieucanhan.viewmodel.TransactionViewModel
 
 @Composable
 fun HomeScreen(
     userId: Int,
     transactionViewModel: TransactionViewModel,
+    notificationViewModel: NotificationViewModel,
     onNavigateToTransactions: () -> Unit,
     onNavigateToCategories: () -> Unit,
     onNavigateToBudget: () -> Unit,
     onNavigateToStatistics: () -> Unit,
+    onNavigateToWallet: () -> Unit,
     onNavigateToNotifications: () -> Unit,
     onNavigateToProfile: () -> Unit,
     onLogout: () -> Unit
 ) {
-    val primaryBlue = Color(0xFF4A90E2)
-    val income  by transactionViewModel.totalIncome.collectAsState()
-    val expense by transactionViewModel.totalExpense.collectAsState()
-    val recent  by transactionViewModel.recentTransactions.collectAsState()
+    val primaryBlue  = Color(0xFF4A90E2)
+    val income       by transactionViewModel.totalIncome.collectAsState()
+    val expense      by transactionViewModel.totalExpense.collectAsState()
+    val recent       by transactionViewModel.recentTransactions.collectAsState()
+    val unreadCount  by notificationViewModel.unreadCount.collectAsState()
     val balance = income - expense
 
     Scaffold(
@@ -53,8 +57,22 @@ fun HomeScreen(
                     IconButton(onClick = onNavigateToProfile) {
                         Icon(Icons.Filled.AccountCircle, contentDescription = "Hồ sơ")
                     }
-                    IconButton(onClick = onNavigateToNotifications) {
-                        Icon(Icons.Filled.Notifications, contentDescription = "Thông báo")
+                    // Icon chuông với badge số chưa đọc
+                    BadgedBox(
+                        badge = {
+                            if (unreadCount > 0) {
+                                Badge {
+                                    Text(
+                                        text = if (unreadCount > 99) "99+" else unreadCount.toString(),
+                                        fontSize = 10.sp
+                                    )
+                                }
+                            }
+                        }
+                    ) {
+                        IconButton(onClick = onNavigateToNotifications) {
+                            Icon(Icons.Filled.Notifications, contentDescription = "Thông báo")
+                        }
                     }
                     IconButton(onClick = onLogout) {
                         Icon(Icons.Filled.Logout, contentDescription = "Đăng xuất")
@@ -104,14 +122,22 @@ fun HomeScreen(
             item {
                 Text("Chức năng", fontWeight = FontWeight.Bold, fontSize = 16.sp)
                 Spacer(modifier = Modifier.height(8.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceEvenly
-                ) {
-                    MenuButton(Icons.Filled.Receipt,        "Giao dịch",  primaryBlue, onNavigateToTransactions)
-                    MenuButton(Icons.Filled.Category,       "Danh mục",   primaryBlue, onNavigateToCategories)
-                    MenuButton(Icons.Filled.AccountBalance, "Ngân sách",  primaryBlue, onNavigateToBudget)
-                    MenuButton(Icons.Filled.BarChart,       "Thống kê",   primaryBlue, onNavigateToStatistics)
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceEvenly
+                    ) {
+                        MenuButton(Icons.Filled.Receipt,        "Giao dịch",  primaryBlue, onNavigateToTransactions)
+                        MenuButton(Icons.Filled.Category,       "Danh mục",   primaryBlue, onNavigateToCategories)
+                        MenuButton(Icons.Filled.AccountBalance, "Ngân sách",  primaryBlue, onNavigateToBudget)
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceEvenly
+                    ) {
+                        MenuButton(Icons.Filled.BarChart,       "Thống kê",   primaryBlue, onNavigateToStatistics)
+                        MenuButton(Icons.Filled.Wallet,         "Ví / TK",    primaryBlue, onNavigateToWallet)
+                    }
                 }
             }
 

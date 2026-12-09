@@ -22,6 +22,7 @@ data class Notification(
     val notificationId: Int = 0,
     val title: String,
     val content: String,
-    val createdDate: String, // lưu dạng "yyyy-MM-dd HH:mm:ss"
-    val userId: Int? = null  // null = thông báo gửi cho tất cả user
+    val createdDate: String,  // "yyyy-MM-dd HH:mm:ss"
+    val userId: Int? = null,  // null = gửi cho tất cả
+    val isRead: Boolean = false
 )

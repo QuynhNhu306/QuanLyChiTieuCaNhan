@@ -31,9 +31,9 @@ fun LoginScreen(
     onNavigateToRegister: () -> Unit,
     onNavigateToForgotPassword: () -> Unit
 ) {
-    var username        by remember { mutableStateOf("") }
+    var username        by remember { mutableStateOf(viewModel.rememberedUsername) }
     var password        by remember { mutableStateOf("") }
-    var rememberMe      by remember { mutableStateOf(false) }
+    var rememberMe      by remember { mutableStateOf(viewModel.isRemembered) }
     var passwordVisible by remember { mutableStateOf(false) }
 
     val loginState by viewModel.loginState.collectAsState()
@@ -172,8 +172,7 @@ fun LoginScreen(
                     Checkbox(
                         checked       = rememberMe,
                         onCheckedChange = { rememberMe = it },
-                        enabled       = !isLoading,
-                        colors        = CheckboxDefaults.colors(checkedColor = primaryBlue)
+                        enabled       = !isLoading
                     )
                     Text(text = "Ghi nhớ", fontSize = 14.sp, color = Color.DarkGray)
                 }
@@ -202,7 +201,7 @@ fun LoginScreen(
             // Nút Đăng nhập
             Button(
                 onClick = {
-                    viewModel.login(username, password) { isAdmin ->
+                    viewModel.login(username, password, rememberMe) { isAdmin ->
                         onNavigateToHome(isAdmin)
                     }
                 },

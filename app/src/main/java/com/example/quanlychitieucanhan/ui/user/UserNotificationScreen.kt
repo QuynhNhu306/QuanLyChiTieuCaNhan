@@ -24,6 +24,9 @@ fun UserNotificationScreen(
     val primaryBlue   = Color(0xFF4A90E2)
     val notifications by viewModel.notifications.collectAsState()
 
+    // Tự động đánh dấu tất cả đã đọc khi mở màn hình
+    LaunchedEffect(userId) { viewModel.markAllAsRead() }
+
     Scaffold(
         topBar = {
             TopAppBar(

@@ -19,15 +19,22 @@ import androidx.room.PrimaryKey
             parentColumns = ["categoryId"],
             childColumns = ["categoryId"],
             onDelete = ForeignKey.RESTRICT
+        ),
+        ForeignKey(
+            entity = Wallet::class,
+            parentColumns = ["walletId"],
+            childColumns = ["walletId"],
+            onDelete = ForeignKey.CASCADE
         )
     ],
-    indices = [Index("userId"), Index("categoryId")]
+    indices = [Index("userId"), Index("categoryId"), Index("walletId")]
 )
 data class Transaction(
     @PrimaryKey(autoGenerate = true)
     val transactionId: Int = 0,
     val userId: Int,
     val categoryId: Int,
+    val walletId: Int = 1,
     val type: String,           // "INCOME" hoặc "EXPENSE"
     val amount: Double,
     val transactionDate: String, // lưu dạng "yyyy-MM-dd"

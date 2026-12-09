@@ -22,7 +22,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.quanlychitieucanhan.data.database.AppDatabase
 import com.example.quanlychitieucanhan.data.entity.Category
 import com.example.quanlychitieucanhan.data.entity.Transaction
+import com.example.quanlychitieucanhan.data.entity.Wallet
 import com.example.quanlychitieucanhan.data.repository.CategoryRepository
+import com.example.quanlychitieucanhan.data.repository.WalletRepository
 import com.example.quanlychitieucanhan.ui.common.TransactionItem
 import com.example.quanlychitieucanhan.viewmodel.TransactionViewModel
 import java.time.LocalDate
@@ -37,10 +39,12 @@ fun TransactionScreen(
     val transactions by viewModel.transactions.collectAsState()
     val context = LocalContext.current
 
-    // Lấy danh sách category từ DB
+    // Lấy danh sách category và wallet từ DB
     val db = remember { AppDatabase.getInstance(context) }
     val categoryRepo = remember { CategoryRepository(db.categoryDao()) }
+    val walletRepo = remember { WalletRepository(db.walletDao()) }
     val categories by categoryRepo.getCategoriesForUser(userId).collectAsState(initial = emptyList())
+    val wallets by walletRepo.getWalletsForUser(userId).collectAsState(initial = emptyList())
 
     var showDialog by remember { mutableStateOf(false) }
     var editingTx  by remember { mutableStateOf<Transaction?>(null) }
@@ -82,8 +86,6 @@ fun TransactionScreen(
             ) {
                 items(transactions, key = { it.transactionId }) { tx ->
                     TransactionItem(tx = tx)
-                    // Swipe-to-delete: nút xóa đơn giản qua long-press dialog
-                    // Để đơn giản, thêm nút xóa trực tiếp
                 }
             }
         }
@@ -93,6 +95,7 @@ fun TransactionScreen(
         TransactionDialog(
             userId = userId,
             categories = categories,
+            wallets = wallets,
             transaction = editingTx,
             onDismiss = { showDialog = false },
             onConfirm = { tx ->
@@ -109,18 +112,22 @@ fun TransactionScreen(
 fun TransactionDialog(
     userId: Int,
     categories: List<Category>,
+    wallets: List<Wallet>,
     transaction: Transaction?,
     onDismiss: () -> Unit,
     onConfirm: (Transaction) -> Unit
 ) {
     val isEdit = transaction != null
-    var type        by remember { mutableStateOf(transaction?.type ?: "EXPENSE") }
-    var amount      by remember { mutableStateOf(transaction?.amount?.toString() ?: "") }
-    var note        by remember { mutableStateOf(transaction?.note ?: "") }
-    var date        by remember { mutableStateOf(transaction?.transactionDate ?: LocalDate.now().toString()) }
-    var selectedCat by remember { mutableStateOf(transaction?.categoryId) }
-    var catExpanded by remember { mutableStateOf(false) }
-    var error       by remember { mutableStateOf<String?>(null) }
+    var type           by remember { mutableStateOf(transaction?.type ?: "EXPENSE") }
+    var amount         by remember { mutableStateOf(transaction?.amount?.toString() ?: "") }
+    var note           by remember { mutableStateOf(transaction?.note ?: "") }
+    var date           by remember { mutableStateOf(transaction?.transactionDate ?: LocalDate.now().toString()) }
+    var selectedCat    by remember { mutableStateOf(transaction?.categoryId) }
+    var selectedWallet by remember { mutableStateOf(transaction?.walletId ?: wallets.firstOrNull()?.walletId ?: 1) }
+
+    var catExpanded    by remember { mutableStateOf(false) }
+    var walletExpanded by remember { mutableStateOf(false) }
+    var error          by remember { mutableStateOf<String?>(null) }
 
     val filteredCats = categories.filter { it.type == type }
 
@@ -156,6 +163,30 @@ fun TransactionDialog(
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     shape = RoundedCornerShape(8.dp)
                 )
+
+                // Chọn Ví / Tài khoản
+                ExposedDropdownMenuBox(
+                    expanded = walletExpanded,
+                    onExpandedChange = { walletExpanded = it }
+                ) {
+                    OutlinedTextField(
+                        value = wallets.find { it.walletId == selectedWallet }?.name ?: "Chọn ví / tài khoản",
+                        onValueChange = {},
+                        readOnly = true,
+                        label = { Text("Ví / Tài khoản ngân hàng") },
+                        trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = walletExpanded) },
+                        modifier = Modifier.fillMaxWidth().menuAnchor(),
+                        shape = RoundedCornerShape(8.dp)
+                    )
+                    ExposedDropdownMenu(expanded = walletExpanded, onDismissRequest = { walletExpanded = false }) {
+                        wallets.forEach { wallet ->
+                            DropdownMenuItem(
+                                text = { Text("${wallet.name} (${wallet.type})") },
+                                onClick = { selectedWallet = wallet.walletId; walletExpanded = false }
+                            )
+                        }
+                    }
+                }
 
                 // Danh mục
                 ExposedDropdownMenuBox(
@@ -217,6 +248,7 @@ fun TransactionDialog(
                             transactionId   = transaction?.transactionId ?: 0,
                             userId          = userId,
                             categoryId      = selectedCat!!,
+                            walletId        = selectedWallet,
                             type            = type,
                             amount          = amt,
                             transactionDate = date,

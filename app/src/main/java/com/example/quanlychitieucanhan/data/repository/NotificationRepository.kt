@@ -12,6 +12,15 @@ class NotificationRepository(private val notificationDao: NotificationDao) {
     fun getAllNotifications(): Flow<List<Notification>> =
         notificationDao.getAllNotifications()
 
+    fun getUnreadCount(userId: Int): Flow<Int> =
+        notificationDao.getUnreadCount(userId)
+
+    suspend fun markAllAsRead(userId: Int) =
+        notificationDao.markAllAsRead(userId)
+
+    suspend fun markAsRead(notificationId: Int) =
+        notificationDao.markAsRead(notificationId)
+
     suspend fun insert(notification: Notification): Long = notificationDao.insert(notification)
 
     suspend fun update(notification: Notification) = notificationDao.update(notification)

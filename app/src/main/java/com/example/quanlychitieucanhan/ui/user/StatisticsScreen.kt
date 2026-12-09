@@ -1,6 +1,7 @@
 package com.example.quanlychitieucanhan.ui.user
 
 import android.app.DatePickerDialog
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -20,6 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.quanlychitieucanhan.data.database.AppDatabase
+import com.example.quanlychitieucanhan.data.entity.Category
 import com.example.quanlychitieucanhan.data.repository.CategoryRepository
 import com.example.quanlychitieucanhan.ui.common.formatCurrency
 import com.example.quanlychitieucanhan.viewmodel.StatsPeriod
@@ -110,7 +112,6 @@ fun StatisticsScreen(userId: Int, viewModel: StatisticsViewModel, onBack: () -> 
             item {
                 when (period) {
                     StatsPeriod.DAY -> {
-                        // DatePickerDialog khi nhấn nút
                         val parsed = LocalDate.parse(selectedDay)
                         DayPickerButton(
                             date     = parsed,
@@ -120,7 +121,6 @@ fun StatisticsScreen(userId: Int, viewModel: StatisticsViewModel, onBack: () -> 
                     }
 
                     StatsPeriod.WEEK -> {
-                        // Dropdown danh sách tuần trong năm hiện tại
                         WeekDropdown(
                             currentStart = weekStart,
                             onSelected   = { viewModel.setWeekStart(it) },
@@ -129,7 +129,6 @@ fun StatisticsScreen(userId: Int, viewModel: StatisticsViewModel, onBack: () -> 
                     }
 
                     StatsPeriod.MONTH -> {
-                        // Dropdown tháng + dropdown năm
                         MonthYearPicker(
                             month      = selectedMonth,
                             year       = selectedYear.toInt(),
@@ -179,10 +178,18 @@ fun StatisticsScreen(userId: Int, viewModel: StatisticsViewModel, onBack: () -> 
                 SummaryCard("Số dư", income - expense, primaryBlue, Modifier.fillMaxWidth())
             }
 
-            // ── 5. Chi theo danh mục ──────────────────────────
+            // ── 5. Biểu đồ hình tròn phân bổ chi tiêu ─────────
             if (byCategory.isNotEmpty()) {
                 item {
-                    Text("Chi tiêu theo danh mục", fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                    Text("Biểu đồ phân bổ", fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                }
+                item {
+                    ExpensePieChart(byCategory, categories, chartColors)
+                }
+
+                item {
+                    Spacer(Modifier.height(4.dp))
+                    Text("Chi tiết theo danh mục", fontWeight = FontWeight.Bold, fontSize = 15.sp)
                 }
                 val total = byCategory.values.sum()
                 items(byCategory.entries.toList().sortedByDescending { it.value }) { (catId, amt) ->
@@ -198,6 +205,75 @@ fun StatisticsScreen(userId: Int, viewModel: StatisticsViewModel, onBack: () -> 
                         contentAlignment = Alignment.Center
                     ) {
                         Text("Không có dữ liệu chi tiêu.", color = Color.Gray, fontSize = 14.sp)
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ─────────────────────────────────────────────────────────────
+// Biểu đồ hình tròn (Pie Chart)
+// ─────────────────────────────────────────────────────────────
+@Composable
+private fun ExpensePieChart(
+    byCategory: Map<Int, Double>,
+    categories: List<Category>,
+    chartColors: List<Color>
+) {
+    val total = byCategory.values.sum()
+    if (total <= 0.0) return
+
+    val sortedEntries = byCategory.entries.toList().sortedByDescending { it.value }
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(14.dp),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFFF8F9FA))
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            // Vẽ biểu đồ tròn
+            Box(
+                modifier = Modifier.size(180.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Canvas(modifier = Modifier.fillMaxSize()) {
+                    var startAngle = -90f
+                    sortedEntries.forEachIndexed { index, (_, amount) ->
+                        val sweepAngle = ((amount / total) * 360f).toFloat()
+                        val color = chartColors[index % chartColors.size]
+                        drawArc(
+                            color = color,
+                            startAngle = startAngle,
+                            sweepAngle = sweepAngle,
+                            useCenter = true,
+                            size = size
+                        )
+                        startAngle += sweepAngle
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Chú thích (Legend)
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+                sortedEntries.forEachIndexed { index, (catId, amount) ->
+                    val catName = categories.find { it.categoryId == catId }?.name ?: "Danh mục #$catId"
+                    val color = chartColors[index % chartColors.size]
+                    val percent = if (total > 0) (amount / total * 100).toInt() else 0
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Box(modifier = Modifier.size(12.dp).background(color, CircleShape))
+                        Spacer(Modifier.width(8.dp))
+                        Text(catName, modifier = Modifier.weight(1f), fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                        Text("$percent% (${formatCurrency(amount)})", fontSize = 13.sp, color = Color.Gray)
                     }
                 }
             }
@@ -222,7 +298,7 @@ private fun DayPickerButton(date: LocalDate, onPicked: (LocalDate) -> Unit, colo
                 },
                 date.year, date.monthValue - 1, date.dayOfMonth
             ).apply {
-                datePicker.maxDate = System.currentTimeMillis() // không chọn ngày tương lai
+                datePicker.maxDate = System.currentTimeMillis()
             }.show()
         },
         modifier = Modifier.fillMaxWidth(),
@@ -243,11 +319,10 @@ private fun DayPickerButton(date: LocalDate, onPicked: (LocalDate) -> Unit, colo
 private fun WeekDropdown(currentStart: LocalDate, onSelected: (LocalDate) -> Unit, color: Color) {
     var expanded by remember { mutableStateOf(false) }
 
-    // Tạo danh sách các tuần từ đầu năm đến tuần hiện tại
     val wf    = WeekFields.of(Locale.getDefault())
     val today = LocalDate.now()
     val yearStart = LocalDate.of(today.year, 1, 1)
-        .with(wf.dayOfWeek(), 1) // Monday đầu tiên >= 1/1
+        .with(wf.dayOfWeek(), 1)
 
     val weeks = buildList {
         var w = yearStart
@@ -255,7 +330,7 @@ private fun WeekDropdown(currentStart: LocalDate, onSelected: (LocalDate) -> Uni
             add(w)
             w = w.plusWeeks(1)
         }
-    }.reversed() // mới nhất trên cùng
+    }.reversed()
 
     val fmt = DateTimeFormatter.ofPattern("dd/MM")
     val currentLabel = "${currentStart.format(fmt)} – ${currentStart.plusDays(6).format(fmt)}"
@@ -266,7 +341,7 @@ private fun WeekDropdown(currentStart: LocalDate, onSelected: (LocalDate) -> Uni
             onValueChange = {},
             readOnly = true,
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-            modifier = Modifier.fillMaxWidth().menuAnchor(),
+            modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, true),
             shape = RoundedCornerShape(10.dp),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor   = color,
@@ -314,7 +389,6 @@ private fun MonthYearPicker(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        // Dropdown tháng
         ExposedDropdownMenuBox(
             expanded = monthExpanded,
             onExpandedChange = { monthExpanded = it },
@@ -325,7 +399,7 @@ private fun MonthYearPicker(
                 onValueChange = {},
                 readOnly = true,
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = monthExpanded) },
-                modifier = Modifier.fillMaxWidth().menuAnchor(),
+                modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, true),
                 shape = RoundedCornerShape(10.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor   = color,
@@ -334,7 +408,6 @@ private fun MonthYearPicker(
             )
             ExposedDropdownMenu(expanded = monthExpanded, onDismissRequest = { monthExpanded = false }) {
                 months.forEach { m ->
-                    // Ẩn tháng tương lai của năm hiện tại
                     val isFuture = year == now.year && m > now.monthValue
                     if (!isFuture) {
                         DropdownMenuItem(
@@ -351,7 +424,6 @@ private fun MonthYearPicker(
             }
         }
 
-        // Dropdown năm
         ExposedDropdownMenuBox(
             expanded = yearExpanded,
             onExpandedChange = { yearExpanded = it },
@@ -362,7 +434,7 @@ private fun MonthYearPicker(
                 onValueChange = {},
                 readOnly = true,
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = yearExpanded) },
-                modifier = Modifier.fillMaxWidth().menuAnchor(),
+                modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, true),
                 shape = RoundedCornerShape(10.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor   = color,
@@ -379,7 +451,6 @@ private fun MonthYearPicker(
                             )
                         },
                         onClick = {
-                            // Nếu chọn năm hiện tại mà tháng đang chọn > tháng hiện tại → reset về tháng hiện tại
                             val newMonth = if (y == now.year && month > now.monthValue) now.monthValue else month
                             onSelected(newMonth, y)
                             yearExpanded = false
@@ -391,9 +462,6 @@ private fun MonthYearPicker(
     }
 }
 
-// ─────────────────────────────────────────────────────────────
-// Composables dùng chung
-// ─────────────────────────────────────────────────────────────
 @Composable
 private fun SummaryCard(title: String, amount: Double, color: Color, modifier: Modifier = Modifier) {
     Card(

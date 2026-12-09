@@ -18,9 +18,10 @@ import kotlinx.coroutines.launch
         Category::class,
         Transaction::class,
         Budget::class,
-        Notification::class
+        Notification::class,
+        Wallet::class
     ],
-    version = 2,
+    version = 5,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -30,6 +31,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun transactionDao(): TransactionDao
     abstract fun budgetDao(): BudgetDao
     abstract fun notificationDao(): NotificationDao
+    abstract fun walletDao(): WalletDao
 
     companion object {
         @Volatile
@@ -42,7 +44,8 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "PersonalExpenseDB"
                 )
-                    .addMigrations(MIGRATION_1_2)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+                    .fallbackToDestructiveMigration()
                     .addCallback(PrepopulateCallback())
                     .build()
                 INSTANCE = instance
@@ -56,6 +59,38 @@ abstract class AppDatabase : RoomDatabase() {
                 db.execSQL("ALTER TABLE User ADD COLUMN avatarPath TEXT")
             }
         }
+
+        // Migration v2 → v3: thêm cột isRead vào bảng Notification
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE Notification ADD COLUMN isRead INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
+        // Migration v3 → v4: thêm bảng Wallet
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("""
+                    CREATE TABLE IF NOT EXISTS `Wallet` (
+                        `walletId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `userId` INTEGER NOT NULL,
+                        `name` TEXT NOT NULL,
+                        `initialBalance` REAL NOT NULL,
+                        `type` TEXT NOT NULL,
+                        FOREIGN KEY(`userId`) REFERENCES `User`(`userId`) ON DELETE CASCADE
+                    )
+                """)
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_Wallet_userId` ON `Wallet` (`userId`)")
+            }
+        }
+
+        // Migration v4 → v5: thêm cột walletId vào bảng Transaction
+        val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE Transaction ADD COLUMN walletId INTEGER NOT NULL DEFAULT 1")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_Transaction_walletId` ON `Transaction` (`walletId`)")
+            }
+        }
     }
 
     // Tạo dữ liệu mặc định khi database được tạo lần đầu
@@ -65,7 +100,7 @@ abstract class AppDatabase : RoomDatabase() {
             CoroutineScope(Dispatchers.IO).launch {
                 INSTANCE?.let { database ->
                     // Tạo tài khoản admin mặc định (password: "admin123" đã hash MD5)
-                    database.userDao().insert(
+                    val adminId = database.userDao().insert(
                         User(
                             username = "admin",
                             passwordHash = "0192023a7bbd73250516f069df18b500", // MD5("admin123")
@@ -73,6 +108,9 @@ abstract class AppDatabase : RoomDatabase() {
                             role = "ADMIN"
                         )
                     )
+                    // Tạo ví mặc định cho admin
+                    database.walletDao().insert(Wallet(userId = adminId.toInt(), name = "Tiền mặt", initialBalance = 0.0, type = "CASH"))
+                    database.walletDao().insert(Wallet(userId = adminId.toInt(), name = "Tài khoản ngân hàng", initialBalance = 0.0, type = "BANK"))
                     // Danh mục chi tiêu mặc định (userId = null = dùng chung)
                     val defaultCategories = listOf(
                         Category(name = "Ăn uống",       type = "EXPENSE"),

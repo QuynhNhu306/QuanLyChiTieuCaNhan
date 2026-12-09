@@ -1,12 +1,15 @@
 package com.example.quanlychitieucanhan.ui.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.example.quanlychitieucanhan.data.database.AppDatabase
 import com.example.quanlychitieucanhan.ui.admin.AdminHomeScreen
 import com.example.quanlychitieucanhan.ui.admin.NotificationManagementScreen
 import com.example.quanlychitieucanhan.ui.admin.UserManagementScreen
@@ -15,6 +18,8 @@ import com.example.quanlychitieucanhan.ui.auth.RegisterScreen
 import com.example.quanlychitieucanhan.ui.user.*
 import com.example.quanlychitieucanhan.viewmodel.*
 import com.example.quanlychitieucanhan.viewmodel.ProfileViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runBlocking
 
 sealed class Screen(val route: String) {
     // Auth
@@ -40,6 +45,9 @@ sealed class Screen(val route: String) {
     object Notifications: Screen("notifications/{userId}") {
         fun createRoute(userId: Int) = "notifications/$userId"
     }
+    object Wallet       : Screen("wallet/{userId}") {
+        fun createRoute(userId: Int) = "wallet/$userId"
+    }
     object Profile      : Screen("profile/{userId}") {
         fun createRoute(userId: Int) = "profile/$userId"
     }
@@ -63,8 +71,36 @@ fun AppNavigation() {
     val notificationViewModel: NotificationViewModel = viewModel()
     val statisticsViewModel  : StatisticsViewModel   = viewModel()
     val profileViewModel     : ProfileViewModel      = viewModel()
+    val walletViewModel      : WalletViewModel       = viewModel()
 
-    NavHost(navController = navController, startDestination = Screen.Login.route) {
+    val context = LocalContext.current
+    val startRoute = remember {
+        val prefs = context.getSharedPreferences("auth_prefs", android.content.Context.MODE_PRIVATE)
+        val isRemembered = prefs.getBoolean("is_remembered", false)
+        val loginTime = prefs.getLong("login_timestamp", 0L)
+        val savedUserId = prefs.getInt("saved_user_id", -1)
+        val thirtyDaysMillis = 30L * 24 * 60 * 60 * 1000
+
+        if (isRemembered && savedUserId != -1 && (System.currentTimeMillis() - loginTime < thirtyDaysMillis)) {
+            val db = AppDatabase.getInstance(context)
+            val user = runBlocking(Dispatchers.IO) { db.userDao().findById(savedUserId) }
+            if (user != null) {
+                transactionViewModel.setUser(user.userId)
+                budgetViewModel.setUser(user.userId)
+                notificationViewModel.setUser(user.userId)
+                statisticsViewModel.setUser(user.userId)
+                walletViewModel.setUser(user.userId)
+                if (user.role == "ADMIN") Screen.AdminHome.createRoute(user.userId)
+                else Screen.Home.createRoute(user.userId)
+            } else {
+                Screen.Login.route
+            }
+        } else {
+            Screen.Login.route
+        }
+    }
+
+    NavHost(navController = navController, startDestination = startRoute) {
 
         // ── Auth ──────────────────────────────────────────────
         composable(Screen.Login.route) {
@@ -77,6 +113,7 @@ fun AppNavigation() {
                         budgetViewModel.setUser(user.userId)
                         notificationViewModel.setUser(user.userId)
                         statisticsViewModel.setUser(user.userId)
+                        walletViewModel.setUser(user.userId)
                         if (isAdmin)
                             navController.navigate(Screen.AdminHome.createRoute(user.userId)) {
                                 popUpTo(Screen.Login.route) { inclusive = true }
@@ -106,12 +143,14 @@ fun AppNavigation() {
         ) { backStack ->
             val userId = backStack.arguments?.getInt("userId") ?: 0
             HomeScreen(
-                userId = userId,
-                transactionViewModel = transactionViewModel,
+                userId                   = userId,
+                transactionViewModel     = transactionViewModel,
+                notificationViewModel    = notificationViewModel,
                 onNavigateToTransactions = { navController.navigate(Screen.Transactions.createRoute(userId)) },
                 onNavigateToCategories   = { navController.navigate(Screen.Categories.createRoute(userId)) },
                 onNavigateToBudget       = { navController.navigate(Screen.Budget.createRoute(userId)) },
                 onNavigateToStatistics   = { navController.navigate(Screen.Statistics.createRoute(userId)) },
+                onNavigateToWallet       = { navController.navigate(Screen.Wallet.createRoute(userId)) },
                 onNavigateToNotifications= { navController.navigate(Screen.Notifications.createRoute(userId)) },
                 onNavigateToProfile      = { navController.navigate(Screen.Profile.createRoute(userId)) },
                 onLogout = {
@@ -166,6 +205,18 @@ fun AppNavigation() {
             StatisticsScreen(
                 userId = userId,
                 viewModel = statisticsViewModel,
+                onBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(
+            route = Screen.Wallet.route,
+            arguments = listOf(navArgument("userId") { type = NavType.IntType })
+        ) { backStack ->
+            val userId = backStack.arguments?.getInt("userId") ?: 0
+            WalletScreen(
+                userId = userId,
+                viewModel = walletViewModel,
                 onBack = { navController.popBackStack() }
             )
         }

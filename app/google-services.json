@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "244579670816",
+    "project_id": "quanlychitieu-75ed3",
+    "storage_bucket": "quanlychitieu-75ed3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:244579670816:android:ee177f828945e6149c9545",
+        "android_client_info": {
+          "package_name": "com.example.quanlychitieucanhan"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4L01pwHkLdXZEyDboY7tzzruGfInRK0I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

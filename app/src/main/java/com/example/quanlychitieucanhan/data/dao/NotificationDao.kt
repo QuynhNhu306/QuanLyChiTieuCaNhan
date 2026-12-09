@@ -23,4 +23,16 @@ interface NotificationDao {
     // Admin: tất cả thông báo
     @Query("SELECT * FROM Notification ORDER BY createdDate DESC")
     fun getAllNotifications(): Flow<List<Notification>>
+
+    // Đếm thông báo chưa đọc của user
+    @Query("SELECT COUNT(*) FROM Notification WHERE (userId = :userId OR userId IS NULL) AND isRead = 0")
+    fun getUnreadCount(userId: Int): Flow<Int>
+
+    // Đánh dấu tất cả là đã đọc
+    @Query("UPDATE Notification SET isRead = 1 WHERE userId = :userId OR userId IS NULL")
+    suspend fun markAllAsRead(userId: Int)
+
+    // Đánh dấu 1 thông báo là đã đọc
+    @Query("UPDATE Notification SET isRead = 1 WHERE notificationId = :notificationId")
+    suspend fun markAsRead(notificationId: Int)
 }
