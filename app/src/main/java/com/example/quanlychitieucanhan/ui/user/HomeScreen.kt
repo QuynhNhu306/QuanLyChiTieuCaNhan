@@ -33,6 +33,7 @@ fun HomeScreen(
     onNavigateToBudget: () -> Unit,
     onNavigateToStatistics: () -> Unit,
     onNavigateToWallet: () -> Unit,
+    onNavigateToAI: () -> Unit,
     onNavigateToNotifications: () -> Unit,
     onNavigateToProfile: () -> Unit,
     onLogout: () -> Unit
@@ -137,6 +138,7 @@ fun HomeScreen(
                     ) {
                         MenuButton(Icons.Filled.BarChart,       "Thống kê",   primaryBlue, onNavigateToStatistics)
                         MenuButton(Icons.Filled.Wallet,         "Ví / TK",    primaryBlue, onNavigateToWallet)
+                        MenuButton(Icons.Filled.SmartToy,       "Cố vấn AI",  primaryBlue, onNavigateToAI)
                     }
                 }
             }

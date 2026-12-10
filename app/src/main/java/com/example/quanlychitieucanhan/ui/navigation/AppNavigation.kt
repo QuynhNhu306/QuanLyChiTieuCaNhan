@@ -2,6 +2,8 @@ package com.example.quanlychitieucanhan.ui.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavType
@@ -48,6 +50,9 @@ sealed class Screen(val route: String) {
     object Wallet       : Screen("wallet/{userId}") {
         fun createRoute(userId: Int) = "wallet/$userId"
     }
+    object AIChat       : Screen("aichat/{userId}") {
+        fun createRoute(userId: Int) = "aichat/$userId"
+    }
     object Profile      : Screen("profile/{userId}") {
         fun createRoute(userId: Int) = "profile/$userId"
     }
@@ -72,6 +77,7 @@ fun AppNavigation() {
     val statisticsViewModel  : StatisticsViewModel   = viewModel()
     val profileViewModel     : ProfileViewModel      = viewModel()
     val walletViewModel      : WalletViewModel       = viewModel()
+    val aiViewModel          : AIViewModel           = viewModel()
 
     val context = LocalContext.current
     val startRoute = remember {
@@ -151,6 +157,7 @@ fun AppNavigation() {
                 onNavigateToBudget       = { navController.navigate(Screen.Budget.createRoute(userId)) },
                 onNavigateToStatistics   = { navController.navigate(Screen.Statistics.createRoute(userId)) },
                 onNavigateToWallet       = { navController.navigate(Screen.Wallet.createRoute(userId)) },
+                onNavigateToAI           = { navController.navigate(Screen.AIChat.createRoute(userId)) },
                 onNavigateToNotifications= { navController.navigate(Screen.Notifications.createRoute(userId)) },
                 onNavigateToProfile      = { navController.navigate(Screen.Profile.createRoute(userId)) },
                 onLogout = {
@@ -217,6 +224,23 @@ fun AppNavigation() {
             WalletScreen(
                 userId = userId,
                 viewModel = walletViewModel,
+                onBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(
+            route = Screen.AIChat.route,
+            arguments = listOf(navArgument("userId") { type = NavType.IntType })
+        ) { backStack ->
+            val userId = backStack.arguments?.getInt("userId") ?: 0
+            val income by transactionViewModel.totalIncome.collectAsState()
+            val expense by transactionViewModel.totalExpense.collectAsState()
+            AIChatScreen(
+                userId = userId,
+                viewModel = aiViewModel,
+                income = income,
+                expense = expense,
+                walletsSummary = "Quản lý thu chi cá nhân",
                 onBack = { navController.popBackStack() }
             )
         }

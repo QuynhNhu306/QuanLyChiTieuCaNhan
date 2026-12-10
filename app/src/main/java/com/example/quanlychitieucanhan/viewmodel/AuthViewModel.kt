@@ -158,29 +158,32 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
             val emailForFirebase = if (cleanUsername.contains("@")) cleanUsername else "$cleanUsername@quanlychitieu.local"
 
             try {
-                // 1. Tạo tài khoản trên Firebase Auth
-                firebaseAuth.createUserWithEmailAndPassword(emailForFirebase, password).await()
-
-                // 2. Lưu vào Room DB local
-                val existing = repository.findByUsername(cleanUsername)
-                if (existing == null) {
-                    repository.register(
-                        User(
-                            username = cleanUsername,
-                            passwordHash = md5(password),
-                            displayName = displayName.trim(),
-                            role = "USER"
-                        )
-                    )
+                // 1. Thử tạo tài khoản trên Firebase Auth (bắt lỗi nếu chưa bật Sign-in method)
+                try {
+                    firebaseAuth.createUserWithEmailAndPassword(emailForFirebase, password).await()
+                } catch (e: Exception) {
+                    e.printStackTrace() // Cho phép fallback sang Room DB nếu chưa cấu hình trên Firebase console
                 }
+
+                // 2. Kiểm tra tên đăng nhập đã tồn tại trong Room DB local chưa
+                val existing = repository.findByUsername(cleanUsername)
+                if (existing != null) {
+                    onError("Tên đăng nhập đã tồn tại")
+                    return@launch
+                }
+
+                // 3. Lưu vào Room DB local
+                repository.register(
+                    User(
+                        username = cleanUsername,
+                        passwordHash = md5(password),
+                        displayName = displayName.trim(),
+                        role = "USER"
+                    )
+                )
                 onSuccess()
             } catch (e: Exception) {
-                val existingLocal = repository.findByUsername(cleanUsername)
-                if (existingLocal != null) {
-                    onError("Tên đăng nhập đã tồn tại")
-                } else {
-                    onError(e.localizedMessage ?: "Đăng ký thất bại")
-                }
+                onError(e.localizedMessage ?: "Đăng ký thất bại")
             }
         }
     }
