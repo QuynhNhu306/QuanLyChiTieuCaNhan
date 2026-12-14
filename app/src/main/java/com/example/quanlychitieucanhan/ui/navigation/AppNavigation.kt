@@ -17,6 +17,7 @@ import com.example.quanlychitieucanhan.ui.admin.NotificationManagementScreen
 import com.example.quanlychitieucanhan.ui.admin.UserManagementScreen
 import com.example.quanlychitieucanhan.ui.auth.LoginScreen
 import com.example.quanlychitieucanhan.ui.auth.RegisterScreen
+import com.example.quanlychitieucanhan.ui.auth.ForgotPasswordScreen
 import com.example.quanlychitieucanhan.ui.user.*
 import com.example.quanlychitieucanhan.viewmodel.*
 import com.example.quanlychitieucanhan.viewmodel.ProfileViewModel
@@ -25,8 +26,9 @@ import kotlinx.coroutines.runBlocking
 
 sealed class Screen(val route: String) {
     // Auth
-    object Login    : Screen("login")
-    object Register : Screen("register")
+    object Login          : Screen("login")
+    object Register       : Screen("register")
+    object ForgotPassword : Screen("forgot_password")
 
     // User
     object Home         : Screen("home/{userId}") {
@@ -131,7 +133,7 @@ fun AppNavigation() {
                     }
                 },
                 onNavigateToRegister = { navController.navigate(Screen.Register.route) },
-                onNavigateToForgotPassword = { }
+                onNavigateToForgotPassword = { navController.navigate(Screen.ForgotPassword.route) }
             )
         }
 
@@ -139,6 +141,13 @@ fun AppNavigation() {
             RegisterScreen(
                 viewModel = authViewModel,
                 onNavigateToLogin = { navController.popBackStack() }
+            )
+        }
+
+        composable(Screen.ForgotPassword.route) {
+            ForgotPasswordScreen(
+                viewModel = authViewModel,
+                onBackToLogin = { navController.popBackStack() }
             )
         }
 
@@ -235,12 +244,24 @@ fun AppNavigation() {
             val userId = backStack.arguments?.getInt("userId") ?: 0
             val income by transactionViewModel.totalIncome.collectAsState()
             val expense by transactionViewModel.totalExpense.collectAsState()
+            val month by transactionViewModel.selectedMonth.collectAsState()
+            val year by transactionViewModel.selectedYear.collectAsState()
+            androidx.compose.runtime.LaunchedEffect(userId, income, expense, month, year) {
+                aiViewModel.updateFinancialContext(
+                    userId  = userId,
+                    income  = income,
+                    expense = expense,
+                    balance = income - expense,
+                    month   = month,
+                    year    = year
+                )
+            }
             AIChatScreen(
                 userId = userId,
                 viewModel = aiViewModel,
                 income = income,
                 expense = expense,
-                walletsSummary = "Quản lý thu chi cá nhân",
+                walletsSummary = "",
                 onBack = { navController.popBackStack() }
             )
         }
@@ -267,6 +288,7 @@ fun AppNavigation() {
                 userId = userId,
                 onNavigateToUsers         = { navController.navigate(Screen.AdminUsers.route) },
                 onNavigateToNotifications = { navController.navigate(Screen.AdminNotifications.createRoute(userId)) },
+                onNavigateToAI            = { navController.navigate(Screen.AIChat.createRoute(userId)) },
                 onLogout = {
                     authViewModel.logout()
                     navController.navigate(Screen.Login.route) {

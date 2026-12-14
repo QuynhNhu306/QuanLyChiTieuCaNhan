@@ -195,6 +195,50 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
         _loginState.value = LoginState.Idle
     }
 
+    fun resetPassword(
+        username: String,
+        newPass: String,
+        confirmPass: String,
+        onSuccess: () -> Unit,
+        onError: (String) -> Unit
+    ) {
+        if (username.isBlank() || newPass.isBlank() || confirmPass.isBlank()) {
+            onError("Vui lòng điền đầy đủ thông tin")
+            return
+        }
+        if (newPass.length < 6) {
+            onError("Mật khẩu mới phải có ít nhất 6 ký tự")
+            return
+        }
+        if (newPass != confirmPass) {
+            onError("Mật khẩu xác nhận không khớp")
+            return
+        }
+
+        viewModelScope.launch {
+            val cleanUser = username.trim()
+            val existing = repository.findByUsername(cleanUser)
+            if (existing == null) {
+                onError("Tên đăng nhập không tồn tại")
+                return@launch
+            }
+
+            repository.changePassword(existing.userId, md5(newPass))
+
+            try {
+                val emailForFirebase = if (cleanUser.contains("@")) cleanUser else "$cleanUser@quanlychitieu.local"
+                val firebaseUser = firebaseAuth.currentUser
+                if (firebaseUser != null) {
+                    firebaseUser.updatePassword(newPass).await()
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+
+            onSuccess()
+        }
+    }
+
     fun resetState() {
         _loginState.value = LoginState.Idle
     }

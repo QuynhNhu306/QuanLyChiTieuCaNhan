@@ -1,0 +1,21 @@
+FIN08 - QUẢN LÝ HÀNH CHÍNH, THỐNG KÊ NHÂN SỰ VÀ KẾ HOẠCH QUẢN TRỊ HỆ THỐNG
+Tài liệu kiến thức mở rộng phục vụ quản trị viên (Admin)
+
+MỤC TIÊU
+Tài liệu hướng dẫn quản trị viên (Admin) cách phân tích thống kê hệ thống, quản lý nhân sự/người dùng, lập kế hoạch ngân sách vĩ mô và điều hành hệ thống quản lý tài chính hiệu quả.
+
+1. THỐNG KÊ VÀ QUẢN LÝ NHÂN SỰ / NGƯỜI DÙNG TRONG HỆ THỐNG
+- Quản trị viên cần thường xuyên theo dõi số lượng người dùng hoạt động (Active Users), số lượng giao dịch phát sinh toàn hệ thống và tổng dòng tiền lưu chuyển qua các ví/ngân hàng.
+- Thống kê nhân sự và người dùng giúp Admin đánh giá mức độ gắn bó của cộng đồng, phát hiện sớm các tài khoản bất thường hoặc cần hỗ trợ cấp quyền (Admin / User).
+- Các chỉ số KPI quản trị: Tỷ lệ tăng trưởng người dùng hàng tháng (MoM), tổng giá trị giao dịch hệ thống (GMV), và tỷ lệ người dùng sử dụng tính năng ngân sách/ví.
+
+2. LẬP KẾ HOẠCH VĨ MÔ VÀ ĐIỀU HÀNH HỆ THỐNG
+- Lập kế hoạch quản trị vĩ mô đòi hỏi tầm nhìn dài hạn, dự báo nhu cầu tính năng mới của người dùng (như xuất file Excel, đồng bộ Cloud nâng cao, tích hợp AI).
+- Phân bổ tài nguyên máy chủ và cơ sở dữ liệu (Room Database / Cloud Firestore) để đảm bảo hệ thống luôn mượt mà, không bị nghẽn cổ chai khi dữ liệu giao dịch tăng trưởng mạnh.
+- Xây dựng quy trình xử lý sự cố hệ thống, sao lưu dữ liệu tự động (Backup & Restore) định kỳ để bảo vệ dữ liệu người dùng tuyệt đối.
+
+3. QUY TRÌNH RA QUYẾT ĐỊNH DỰA TRÊN DỮ LIỆU (DATA-DRIVEN DECISION MAKING)
+- Mọi quyết định nâng cấp hoặc thay đổi chính sách trong hệ thống đều phải dựa trên số liệu thống kê thực tế (ví dụ: tính năng nào được dùng nhiều nhất, lỗi nào hay gặp nhất).
+- Quản trị viên cần duy trì bảng điều khiển (Dashboard) tổng quan để nắm bắt nhanh sức khỏe của toàn hệ thống bất cứ lúc nào.
+
+TỪ KHÓA: thống kê nhân sự, quản lý người dùng, lập kế hoạch admin, quản trị hệ thống, KPI quản trị, phân tích dữ liệu vĩ mô.
