@@ -22,6 +22,8 @@ class TransactionViewModel(application: Application) : AndroidViewModel(applicat
     val selectedYear: StateFlow<String>  = _selectedYear.asStateFlow()
 
     private val _currentUserId = MutableStateFlow(0)
+    private val _searchQuery   = MutableStateFlow("")
+    val searchQuery: StateFlow<String> = _searchQuery.asStateFlow()
 
     // Giao dịch theo tháng được chọn
     val transactions: StateFlow<List<Transaction>> = combine(
@@ -32,6 +34,17 @@ class TransactionViewModel(application: Application) : AndroidViewModel(applicat
             else repository.getTransactionsByMonth(uid, month, year)
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    // Giao dịch lọc theo từ khóa hoặc ngày
+    val filteredTransactions: StateFlow<List<Transaction>> = combine(
+        transactions, _searchQuery
+    ) { txs, query ->
+        if (query.isBlank()) txs
+        else txs.filter {
+            (it.note?.contains(query, ignoreCase = true) == true) ||
+            it.transactionDate.contains(query, ignoreCase = true)
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     // Tổng thu tháng
     val totalIncome: StateFlow<Double> = combine(
@@ -66,6 +79,10 @@ class TransactionViewModel(application: Application) : AndroidViewModel(applicat
     fun setMonthYear(month: Int, year: String) {
         _selectedMonth.value = month
         _selectedYear.value  = year
+    }
+
+    fun setSearchQuery(query: String) {
+        _searchQuery.value = query
     }
 
     fun addTransaction(transaction: Transaction) {

@@ -37,6 +37,7 @@ fun TransactionScreen(
 ) {
     val primaryBlue = Color(0xFF4A90E2)
     val transactions by viewModel.transactions.collectAsState()
+    var searchQuery by remember { mutableStateOf("") }
     val context = LocalContext.current
 
     // Lấy danh sách category và wallet từ DB
@@ -45,6 +46,20 @@ fun TransactionScreen(
     val walletRepo = remember { WalletRepository(db.walletDao()) }
     val categories by categoryRepo.getCategoriesForUser(userId).collectAsState(initial = emptyList())
     val wallets by walletRepo.getWalletsForUser(userId).collectAsState(initial = emptyList())
+
+    val catMap = remember(categories) { categories.associateBy { it.categoryId } }
+    val filteredTransactions = remember(transactions, searchQuery, catMap) {
+        if (searchQuery.isBlank()) transactions
+        else {
+            val q = searchQuery.lowercase()
+            transactions.filter { tx ->
+                val catName = catMap[tx.categoryId]?.name?.lowercase() ?: ""
+                val note = tx.note?.lowercase() ?: ""
+                val date = tx.transactionDate.lowercase()
+                catName.contains(q) || note.contains(q) || date.contains(q)
+            }
+        }
+    }
 
     var showDialog by remember { mutableStateOf(false) }
     var editingTx  by remember { mutableStateOf<Transaction?>(null) }
@@ -72,20 +87,60 @@ fun TransactionScreen(
             }
         }
     ) { padding ->
-        if (transactions.isEmpty()) {
-            Box(
-                modifier = Modifier.fillMaxSize().padding(padding),
-                contentAlignment = Alignment.Center
-            ) {
-                Text("Chưa có giao dịch nào.\nNhấn + để thêm mới.", color = Color.Gray, fontSize = 14.sp)
-            }
-        } else {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                items(transactions, key = { it.transactionId }) { tx ->
-                    TransactionItem(tx = tx)
+        Column(
+            modifier = Modifier.fillMaxSize().padding(padding)
+        ) {
+            // Thanh tìm kiếm theo danh mục, ghi chú hoặc ngày
+            OutlinedTextField(
+                value = searchQuery,
+                onValueChange = {
+                    searchQuery = it
+                    viewModel.setSearchQuery(it)
+                },
+                placeholder = { Text("Tìm theo danh mục, ghi chú, ngày...") },
+                leadingIcon = { Icon(Icons.Filled.Search, null, tint = primaryBlue) },
+                trailingIcon = {
+                    if (searchQuery.isNotBlank()) {
+                        IconButton(onClick = { searchQuery = ""; viewModel.setSearchQuery("") }) {
+                            Icon(Icons.Filled.Clear, null)
+                        }
+                    }
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                singleLine = true,
+                shape = RoundedCornerShape(12.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = primaryBlue,
+                    unfocusedBorderColor = Color.LightGray
+                )
+            )
+
+            if (filteredTransactions.isEmpty()) {
+                Box(
+                    modifier = Modifier.fillMaxSize().weight(1f),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        if (transactions.isEmpty()) "Chưa có giao dịch nào.\nNhấn + để thêm mới."
+                        else "Không tìm thấy giao dịch phù hợp.",
+                        color = Color.Gray,
+                        fontSize = 14.sp
+                    )
+                }
+            } else {
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .weight(1f)
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    items(filteredTransactions, key = { it.transactionId }) { tx ->
+                        val catName = catMap[tx.categoryId]?.name ?: if (tx.type == "INCOME") "Thu nhập" else "Chi tiêu"
+                        TransactionItem(tx = tx, categoryName = catName)
+                    }
                 }
             }
         }

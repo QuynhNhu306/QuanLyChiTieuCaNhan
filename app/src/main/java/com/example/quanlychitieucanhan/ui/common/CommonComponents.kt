@@ -38,7 +38,7 @@ fun formatCurrency(amount: Double): String {
  * Card hiển thị 1 giao dịch — dùng ở HomeScreen và TransactionScreen.
  */
 @Composable
-fun TransactionItem(tx: Transaction) {
+fun TransactionItem(tx: Transaction, categoryName: String = if (tx.type == "INCOME") "Thu nhập" else "Chi tiêu") {
     val isIncome     = tx.type == "INCOME"
     val amountColor  = if (isIncome) Color(0xFF2E7D32) else Color(0xFFC62828)
     val amountPrefix = if (isIncome) "+" else "-"
@@ -71,11 +71,18 @@ fun TransactionItem(tx: Transaction) {
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text       = tx.note ?: if (isIncome) "Thu nhập" else "Chi tiêu",
-                    fontWeight = FontWeight.Medium,
+                    text       = categoryName,
+                    fontWeight = FontWeight.Bold,
                     fontSize   = 14.sp
                 )
-                Text(tx.transactionDate, color = Color.Gray, fontSize = 12.sp)
+                if (!tx.note.isNullOrBlank()) {
+                    Text(
+                        text     = tx.note,
+                        color    = Color.DarkGray,
+                        fontSize = 12.sp
+                    )
+                }
+                Text(tx.transactionDate, color = Color.Gray, fontSize = 11.sp)
             }
             Text(
                 text       = "$amountPrefix${formatCurrency(tx.amount)}",
