@@ -1,6 +1,7 @@
 package com.example.quanlychitieucanhan.viewmodel
 
 import android.app.Application
+import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.quanlychitieucanhan.data.database.AppDatabase
@@ -47,18 +48,47 @@ class WalletViewModel(application: Application) : AndroidViewModel(application) 
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     fun setUser(userId: Int) {
-        _userId.value = userId
+        if (userId > 0) {
+            _userId.value = userId
+        }
     }
 
     fun addWallet(wallet: Wallet) {
-        viewModelScope.launch { repository.insert(wallet) }
+        val targetUserId = if (wallet.userId > 0) wallet.userId else (_userId.value ?: 0)
+        if (targetUserId <= 0) {
+            Log.e("WalletViewModel", "Khong the them vi voi userId khong hop le: $targetUserId")
+            return
+        }
+        val walletToInsert = wallet.copy(userId = targetUserId)
+        viewModelScope.launch {
+            try {
+                repository.insert(walletToInsert)
+            } catch (e: Exception) {
+                Log.e("WalletViewModel", "Loi khi them vi vao database", e)
+            }
+        }
     }
 
     fun updateWallet(wallet: Wallet) {
-        viewModelScope.launch { repository.update(wallet) }
+        val targetUserId = if (wallet.userId > 0) wallet.userId else (_userId.value ?: 0)
+        if (targetUserId <= 0) return
+        val walletToUpdate = wallet.copy(userId = targetUserId)
+        viewModelScope.launch {
+            try {
+                repository.update(walletToUpdate)
+            } catch (e: Exception) {
+                Log.e("WalletViewModel", "Loi khi cap nhat vi", e)
+            }
+        }
     }
 
     fun deleteWallet(wallet: Wallet) {
-        viewModelScope.launch { repository.delete(wallet) }
+        viewModelScope.launch {
+            try {
+                repository.delete(wallet)
+            } catch (e: Exception) {
+                Log.e("WalletViewModel", "Loi khi xoa vi", e)
+            }
+        }
     }
 }

@@ -229,7 +229,9 @@ fun AppNavigation() {
             route = Screen.Wallet.route,
             arguments = listOf(navArgument("userId") { type = NavType.IntType })
         ) { backStack ->
-            val userId = backStack.arguments?.getInt("userId") ?: 0
+            val routeUserId = backStack.arguments?.getInt("userId") ?: 0
+            val currentUid = authViewModel.currentUser.value?.userId ?: 0
+            val userId = if (routeUserId > 0) routeUserId else currentUid
             WalletScreen(
                 userId = userId,
                 viewModel = walletViewModel,
