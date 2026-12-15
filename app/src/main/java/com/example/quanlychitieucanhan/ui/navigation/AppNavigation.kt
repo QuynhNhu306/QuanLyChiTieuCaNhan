@@ -156,7 +156,9 @@ fun AppNavigation() {
             route = Screen.Home.route,
             arguments = listOf(navArgument("userId") { type = NavType.IntType })
         ) { backStack ->
-            val userId = backStack.arguments?.getInt("userId") ?: 0
+            val routeUserId = backStack.arguments?.getInt("userId") ?: 0
+            val currentUid  = authViewModel.currentUser.value?.userId ?: 0
+            val userId      = if (routeUserId > 0) routeUserId else currentUid
             HomeScreen(
                 userId                   = userId,
                 transactionViewModel     = transactionViewModel,
@@ -182,7 +184,9 @@ fun AppNavigation() {
             route = Screen.Transactions.route,
             arguments = listOf(navArgument("userId") { type = NavType.IntType })
         ) { backStack ->
-            val userId = backStack.arguments?.getInt("userId") ?: 0
+            val routeUserId = backStack.arguments?.getInt("userId") ?: 0
+            val currentUid  = authViewModel.currentUser.value?.userId ?: 0
+            val userId      = if (routeUserId > 0) routeUserId else currentUid
             TransactionScreen(
                 userId = userId,
                 viewModel = transactionViewModel,
@@ -194,7 +198,9 @@ fun AppNavigation() {
             route = Screen.Categories.route,
             arguments = listOf(navArgument("userId") { type = NavType.IntType })
         ) { backStack ->
-            val userId = backStack.arguments?.getInt("userId") ?: 0
+            val routeUserId = backStack.arguments?.getInt("userId") ?: 0
+            val currentUid  = authViewModel.currentUser.value?.userId ?: 0
+            val userId      = if (routeUserId > 0) routeUserId else currentUid
             CategoryScreen(
                 userId = userId,
                 onBack = { navController.popBackStack() }
@@ -205,7 +211,9 @@ fun AppNavigation() {
             route = Screen.Budget.route,
             arguments = listOf(navArgument("userId") { type = NavType.IntType })
         ) { backStack ->
-            val userId = backStack.arguments?.getInt("userId") ?: 0
+            val routeUserId = backStack.arguments?.getInt("userId") ?: 0
+            val currentUid  = authViewModel.currentUser.value?.userId ?: 0
+            val userId      = if (routeUserId > 0) routeUserId else currentUid
             BudgetScreen(
                 userId = userId,
                 viewModel = budgetViewModel,
@@ -217,7 +225,9 @@ fun AppNavigation() {
             route = Screen.Statistics.route,
             arguments = listOf(navArgument("userId") { type = NavType.IntType })
         ) { backStack ->
-            val userId = backStack.arguments?.getInt("userId") ?: 0
+            val routeUserId = backStack.arguments?.getInt("userId") ?: 0
+            val currentUid  = authViewModel.currentUser.value?.userId ?: 0
+            val userId      = if (routeUserId > 0) routeUserId else currentUid
             StatisticsScreen(
                 userId = userId,
                 viewModel = statisticsViewModel,

@@ -27,6 +27,9 @@ import com.example.quanlychitieucanhan.data.repository.CategoryRepository
 import com.example.quanlychitieucanhan.data.repository.WalletRepository
 import com.example.quanlychitieucanhan.ui.common.TransactionItem
 import com.example.quanlychitieucanhan.viewmodel.TransactionViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.firstOrNull
+import kotlinx.coroutines.withContext
 import java.time.LocalDate
 
 @Composable
@@ -36,16 +39,31 @@ fun TransactionScreen(
     onBack: () -> Unit
 ) {
     val primaryBlue = Color(0xFF4A90E2)
-    val transactions by viewModel.transactions.collectAsState()
-    var searchQuery by remember { mutableStateOf("") }
     val context = LocalContext.current
-
-    // Lấy danh sách category và wallet từ DB
     val db = remember { AppDatabase.getInstance(context) }
     val categoryRepo = remember { CategoryRepository(db.categoryDao()) }
     val walletRepo = remember { WalletRepository(db.walletDao()) }
-    val categories by categoryRepo.getCategoriesForUser(userId).collectAsState(initial = emptyList())
-    val wallets by walletRepo.getWalletsForUser(userId).collectAsState(initial = emptyList())
+
+    val routeUserId = userId
+    val activeUserId by produceState(initialValue = routeUserId, routeUserId) {
+        if (routeUserId > 0) {
+            value = routeUserId
+        } else {
+            val u = withContext(Dispatchers.IO) { db.userDao().getAllUsers().firstOrNull()?.firstOrNull()?.userId ?: 1 }
+            value = u
+        }
+    }
+
+    LaunchedEffect(activeUserId) {
+        if (activeUserId > 0) {
+            viewModel.setUser(activeUserId)
+        }
+    }
+
+    val transactions by viewModel.transactions.collectAsState()
+    val categories by categoryRepo.getCategoriesForUser(activeUserId).collectAsState(initial = emptyList())
+    val wallets by walletRepo.getWalletsForUser(activeUserId).collectAsState(initial = emptyList())
+    var searchQuery by remember { mutableStateOf("") }
 
     val catMap = remember(categories) { categories.associateBy { it.categoryId } }
     val filteredTransactions = remember(transactions, searchQuery, catMap) {
@@ -178,7 +196,7 @@ fun TransactionDialog(
     var note           by remember { mutableStateOf(transaction?.note ?: "") }
     var date           by remember { mutableStateOf(transaction?.transactionDate ?: LocalDate.now().toString()) }
     var selectedCat    by remember { mutableStateOf(transaction?.categoryId) }
-    var selectedWallet by remember { mutableStateOf(transaction?.walletId ?: wallets.firstOrNull()?.walletId ?: 1) }
+    var selectedWallet by remember { mutableStateOf<Int?>(transaction?.walletId) }
 
     var catExpanded    by remember { mutableStateOf(false) }
     var walletExpanded by remember { mutableStateOf(false) }
@@ -296,6 +314,7 @@ fun TransactionDialog(
                 val amt = amount.toDoubleOrNull()
                 when {
                     amt == null || amt <= 0 -> error = "Số tiền không hợp lệ"
+                    selectedWallet == null  -> error = "Vui lòng chọn ví / tài khoản"
                     selectedCat == null     -> error = "Vui lòng chọn danh mục"
                     date.isBlank()          -> error = "Vui lòng nhập ngày"
                     else -> onConfirm(
@@ -303,7 +322,7 @@ fun TransactionDialog(
                             transactionId   = transaction?.transactionId ?: 0,
                             userId          = userId,
                             categoryId      = selectedCat!!,
-                            walletId        = selectedWallet,
+                            walletId        = selectedWallet!!,
                             type            = type,
                             amount          = amt,
                             transactionDate = date,

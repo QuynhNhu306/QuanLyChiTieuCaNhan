@@ -1,6 +1,7 @@
 package com.example.quanlychitieucanhan.viewmodel
 
 import android.app.Application
+import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.quanlychitieucanhan.data.database.AppDatabase
@@ -74,7 +75,11 @@ class TransactionViewModel(application: Application) : AndroidViewModel(applicat
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
-    fun setUser(userId: Int) { _currentUserId.value = userId }
+    fun setUser(userId: Int) {
+        if (userId > 0) {
+            _currentUserId.value = userId
+        }
+    }
 
     fun setMonthYear(month: Int, year: String) {
         _selectedMonth.value = month
@@ -86,14 +91,41 @@ class TransactionViewModel(application: Application) : AndroidViewModel(applicat
     }
 
     fun addTransaction(transaction: Transaction) {
-        viewModelScope.launch { repository.insert(transaction) }
+        val targetUserId = if (transaction.userId > 0) transaction.userId else _currentUserId.value
+        if (targetUserId <= 0) {
+            Log.e("TransactionViewModel", "Khong the them giao dich voi userId khong hop le: $targetUserId")
+            return
+        }
+        val txToInsert = transaction.copy(userId = targetUserId)
+        viewModelScope.launch {
+            try {
+                repository.insert(txToInsert)
+            } catch (e: Exception) {
+                Log.e("TransactionViewModel", "Loi khi them giao dich vao DB", e)
+            }
+        }
     }
 
     fun updateTransaction(transaction: Transaction) {
-        viewModelScope.launch { repository.update(transaction) }
+        val targetUserId = if (transaction.userId > 0) transaction.userId else _currentUserId.value
+        if (targetUserId <= 0) return
+        val txToUpdate = transaction.copy(userId = targetUserId)
+        viewModelScope.launch {
+            try {
+                repository.update(txToUpdate)
+            } catch (e: Exception) {
+                Log.e("TransactionViewModel", "Loi khi cap nhat giao dich trong DB", e)
+            }
+        }
     }
 
     fun deleteTransaction(transaction: Transaction) {
-        viewModelScope.launch { repository.delete(transaction) }
+        viewModelScope.launch {
+            try {
+                repository.delete(transaction)
+            } catch (e: Exception) {
+                Log.e("TransactionViewModel", "Loi khi xoa giao dich khoi DB", e)
+            }
+        }
     }
 }
