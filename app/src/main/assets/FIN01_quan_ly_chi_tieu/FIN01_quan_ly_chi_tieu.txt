@@ -1,0 +1,49 @@
+FIN01 - QUẢN LÝ CHI TIÊU CÁ NHÂN (BẢN MỞ RỘNG CHUYÊN SÂU)
+Tài liệu kiến thức mở rộng phục vụ xây dựng hệ thống RAG
+
+MỤC TIÊU
+Tài liệu giúp người đọc hiểu cách quản lý dòng tiền cá nhân, ghi nhận giao dịch, phân loại chi phí, nhận diện hành vi chi tiêu và điều chỉnh ngân sách dựa trên dữ liệu thực tế một cách khoa học và bền vững.
+
+1. BẢN CHẤT CỦA QUẢN LÝ CHI TIÊU
+Quản lý chi tiêu là quá trình lập kế hoạch, ghi nhận, phân loại, phân tích và điều chỉnh việc sử dụng tiền. Quản lý tốt không có nghĩa là không được mua sắm hoặc phải cắt bỏ mọi hoạt động giải trí. Mục tiêu là sử dụng tiền có chủ đích, phù hợp với thu nhập, trách nhiệm và mục tiêu dài hạn của mỗi người.
+Một người có thu nhập cao vẫn có thể gặp khó khăn nếu chi tiêu tăng nhanh hơn thu nhập (lạm phát lối sống). Ngược lại, người có thu nhập vừa phải vẫn có thể kiểm soát tài chính nếu hiểu rõ các khoản bắt buộc, giới hạn chi tiêu linh hoạt và chuẩn bị cho chi phí tương lai.
+Quản lý chi tiêu cần dựa trên dữ liệu thực tế thay vì trí nhớ. Các khoản nhỏ, giao dịch tiền mặt, phí dịch vụ định kỳ và khoản chi bất thường đều có thể làm sai lệch đánh giá nếu không được ghi nhận.
+
+2. PHÂN BIỆT NHU CẦU VÀ MONG MUỐN
+Nhu cầu là khoản chi cần thiết để duy trì cuộc sống, sức khỏe, học tập, công việc hoặc thực hiện nghĩa vụ. Ví dụ gồm thực phẩm cơ bản, nhà ở, điện nước, đi lại để làm việc, học phí và thuốc men cần thiết.
+Mong muốn là khoản chi làm cuộc sống thoải mái hơn nhưng có thể trì hoãn, thay thế hoặc không mua. Ví dụ gồm nâng cấp điện thoại khi thiết bị hiện tại vẫn đáp ứng công việc, mua quần áo theo xu hướng hoặc đăng ký dịch vụ giải trí ít sử dụng.
+Không nên phân loại máy móc. Điện thoại có thể là nhu cầu nếu cần cho học tập và công việc. Một bữa ăn ngoài có thể là nhu cầu trong hoàn cảnh không thể tự nấu, nhưng ăn tại nhà hàng đắt tiền thường xuyên có thể là mong muốn.
+Khi phân vân, hãy tự hỏi: Nếu không mua món này trong tháng này, sức khỏe, an toàn, công việc hoặc nghĩa vụ của mình có bị ảnh hưởng đáng kể không? Mình đã có sản phẩm thay thế chưa? Khoản tiền này có đang được dành cho mục tiêu quan trọng hơn không?
+
+3. CÁC CÁCH PHÂN LOẠI CHI PHÍ
+Chi phí cố định là khoản lặp lại và tương đối ổn định như tiền thuê nhà, phí internet hoặc khoản trả góp theo hợp đồng. Cố định không có nghĩa là không thể thay đổi; người dùng có thể xem lại hợp đồng khi đến kỳ.
+Chi phí biến đổi thay đổi theo mức sử dụng như ăn uống, xăng xe, điện nước, mua sắm và giải trí. Đây thường là nhóm cần theo dõi để nhận diện cơ hội điều chỉnh.
+Chi phí định kỳ không xuất hiện hàng tháng nhưng có thể dự đoán như học phí theo học kỳ, bảo hiểm, bảo dưỡng xe hoặc phí gia hạn phần mềm. Có thể chia khoản dự kiến cho số tháng chuẩn bị để dành tiền trước.
+Chi phí bất thường khó dự đoán chính xác, ví dụ sửa chữa khẩn cấp hoặc thay thiết bị hỏng. Một kế hoạch tài chính nên có khoản dự phòng cho nhóm này.
+
+4. GHI NHẬN GIAO DỊCH CHÍNH XÁC
+Mỗi giao dịch nên có ngày, số tiền, loại giao dịch (thu/chi/chuyển khoản), danh mục và mô tả. Có thể bổ sung phương thức thanh toán, tài khoản, người nhận và ghi chú.
+Ghi chép ngay sau khi giao dịch giúp giảm nguy cơ quên khoản nhỏ. Nếu không thể ghi ngay, nên kiểm tra lịch sử ngân hàng hoặc ví điện tử vào cuối ngày. Không nên chỉ ghi giao dịch lớn.
+Ví dụ: mua cà phê 25.000 đồng mỗi ngày làm việc, 22 ngày trong tháng, tổng cộng 550.000 đồng. Một giao dịch nhỏ có thể không đáng chú ý, nhưng tổng theo tháng giúp người dùng đánh giá khoản đó có phù hợp với ưu tiên hay không.
+
+5. PHÂN TÍCH CHI TIÊU THEO DANH MỤC
+Sau khi ghi chép, cộng tổng theo nhóm như nhà ở, ăn uống, đi lại, học tập, sức khỏe, mua sắm, giải trí và hóa đơn. So sánh số thực tế với ngân sách đã đặt ra và với các tháng trước.
+Tỷ trọng danh mục = chi tiêu danh mục / tổng chi tiêu × 100%.
+Ví dụ tổng chi tháng là 8.000.000 đồng, trong đó ăn uống 2.400.000 đồng. Tỷ trọng ăn uống là 30%.
+Tỷ trọng cao không tự động có nghĩa là lãng phí. Tiền thuê nhà có thể chiếm tỷ trọng lớn do giá thuê tại nơi sinh sống. Phân tích cần xét cả giá trị tuyệt đối, thu nhập, hoàn cảnh và mức độ cần thiết.
+
+6. TÌM KHOẢN CHI CÓ THỂ ĐIỀU CHỈNH
+Kiểm tra các dịch vụ đăng ký định kỳ nhưng ít dùng; sản phẩm mua lặp lại; phí giao hàng; các gói dịch vụ có thể thay thế; và những món hàng mua do khuyến mãi.
+Lập danh sách mua sắm trước khi đi siêu thị, so sánh giá theo cùng đơn vị đo, kiểm tra đồ đang có và tránh mua thêm chỉ để đạt ngưỡng miễn phí giao hàng.
+Có thể đặt hạn mức cho nhóm chi linh hoạt như ăn ngoài, giải trí hoặc mua sắm. Hạn mức phải thực tế; nếu quá thấp, người dùng dễ bỏ cuộc hoặc chuyển khoản chi sang danh mục khác để che giấu.
+
+7. QUY TRÌNH RÀ SOÁT & CHIẾN LƯỢC TỐI ƯU HÓA NÂNG CAO
+Hàng ngày: ghi nhận giao dịch và kiểm tra giao dịch bất thường.
+Hàng tuần: xem danh mục gần hết ngân sách, hóa đơn sắp đến hạn và khoản chi chưa phân loại.
+Cuối tháng: tổng hợp thu, chi, tiết kiệm, số dư; so sánh kế hoạch với thực tế; xác định một hoặc hai thay đổi cụ thể cho tháng tiếp theo.
+Chiến lược tối ưu hóa dòng tiền:
+- Kiểm tra lạm phát lối sống (Lifestyle Inflation): Khi thu nhập tăng, không nên tự động tăng chi tiêu tương ứng mà hãy tăng tỷ lệ tiết kiệm/đầu tư.
+- Tự động hóa tài chính: Cài đặt trích tiền tiết kiệm tự động ngay khi nhận lương để loại bỏ cảm giác chần chừ.
+- Đánh giá định kỳ 6 tháng/lần đối với các khoản chi cố định (bảo hiểm, gói cước viễn thông, nhà cửa) để tìm kiếm phương án tối ưu hơn về chi phí.
+
+TỪ KHÓA: quản lý chi tiêu, theo dõi giao dịch, nhu cầu, mong muốn, chi phí cố định, chi phí biến đổi, chi phí định kỳ, tỷ trọng chi tiêu, dòng tiền, lạm phát lối sống, tự động hóa tài chính.

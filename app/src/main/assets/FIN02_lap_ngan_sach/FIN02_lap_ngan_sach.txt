@@ -1,0 +1,27 @@
+FIN02 - LẬP NGÂN SÁCH CÁ NHÂN (BẢN MỞ RỘNG CHUYÊN SÂU)
+Tài liệu kiến thức mở rộng phục vụ xây dựng hệ thống RAG
+
+1. KHÁI NIỆM & TẦM QUAN TRỌNG
+Ngân sách cá nhân là kế hoạch dự kiến thu nhập và phân bổ tiền cho chi tiêu, tiết kiệm, dự phòng và trả nợ trong một khoảng thời gian. Ngân sách giúp chủ động trước khi tiêu tiền, thay vì chỉ xem lại tình hình khi tiền đã hết.
+Ngân sách tốt phải phản ánh hoàn cảnh thực tế và được cập nhật khi thu nhập, giá cả, chỗ ở, học tập, công việc hoặc trách nhiệm gia đình thay đổi. Ngân sách không phải cam kết cứng nhắc mà là công cụ định hướng tự do tài chính.
+
+2. XÁC ĐỊNH THU NHẬP VÀ LIỆT KÊ CHI PHÍ
+Thu nhập gồm lương, thưởng, trợ cấp, làm thêm, đầu tư hoặc cho thuê tài sản. Luôn tính toán dựa trên thu nhập thực nhận (net income) thay vì thu nhập danh nghĩa trước thuế.
+Liệt kê toàn bộ chi phí theo nhóm: cố định (nhà cửa, trả góp), biến đổi (ăn uống, đi lại), định kỳ (học phí, bảo hiểm) và nghĩa vụ nợ.
+Chiến lược phân bổ: Luôn ưu tiên thanh toán nghĩa vụ nợ và chi phí thiết yếu trước khi phân bổ tiền cho mong muốn giải trí.
+
+3. CÁC PHƯƠNG PHÁP LẬP NGÂN SÁCH TIÊN TIẾN
+- **Quy tắc 50/30/20**: 50% nhu cầu, 30% mong muốn, 20% tiết kiệm/trả nợ. Đây là khung tham khảo phổ biến và hiệu quả nhất cho người bắt đầu.
+- **Ngân sách số không (Zero-based Budgeting)**: Mọi đồng thu nhập đều phải được phân bổ mục đích cụ thể (chi tiêu, tiết kiệm, đầu tư, trả nợ) sao cho tổng thu trừ tổng phân bổ đúng bằng 0. Không có tiền nào bị bỏ ngỏ không rõ mục đích.
+- **Hệ thống phong bì (Envelope System)**: Chia tiền mặt hoặc tạo các ví điện tử/tài khoản phụ cho từng danh mục cụ thể. Hết tiền trong ví/phong bì đó nghĩa là dừng chi tiêu danh mục đó trong tháng.
+- **Ngân sách đảo ngược (Reverse Budgeting)**: Trích tiền tiết kiệm và đầu tư trước ngay khi nhận lương, phần còn lại mới dùng để chi tiêu sinh hoạt.
+
+4. XỬ LÝ THÂM HỤT VÀ THU NHẬP KHÔNG ĐỀU
+Khi thâm hụt ngân sách xảy ra, trước tiên cần bảo vệ các khoản thiết yếu và nghĩa vụ nợ. Cắt giảm ngay lập tức các khoản mong muốn và dịch vụ không thiết yếu.
+Đối với người có thu nhập không đều (làm tự do, freelancer, theo mùa vụ): Nên lập ngân sách dựa trên mức thu nhập tối thiểu thận trọng, khi có tháng thu nhập cao vượt trội thì dồn toàn bộ phần thặng dư vào quỹ dự phòng hoặc đầu tư dài hạn thay vì nâng cao mức sống cố định.
+
+5. ĐÁNH GIÁ VÀ CẬP NHẬT NGÂN SÁCH ĐỊNH KỲ
+Cuối mỗi tháng, hãy so sánh số liệu thực tế từ ứng dụng quản lý chi tiêu với bản ngân sách dự kiến. Tìm ra nguyên nhân của mọi khoản vượt ngân sách (do phát sinh cần thiết hay do mua sắm cảm xúc).
+Cập nhật ngân sách mỗi khi có sự thay đổi lớn trong cuộc sống như tăng lương, chuyển nhà, đổi việc hoặc có thêm thành viên mới trong gia đình.
+
+TỪ KHÓA: ngân sách cá nhân, thu nhập thực nhận, 50/30/20, ngân sách số không, phong bì, thâm hụt, thu nhập không đều, tự do tài chính.

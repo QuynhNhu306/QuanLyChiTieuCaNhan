@@ -1,0 +1,56 @@
+FIN05 - QUẢN LÝ NỢ VÀ KHOẢN VAY
+Tài liệu kiến thức mở rộng phục vụ xây dựng hệ thống RAG
+
+1. HIỂU VỀ NỢ
+Nợ là nghĩa vụ phải hoàn trả tiền đã vay hoặc sử dụng trước, thường kèm lãi và phí theo thỏa thuận. Nợ có thể đến từ vay tiêu dùng, vay học tập, vay mua nhà, thẻ tín dụng hoặc vay phục vụ kinh doanh.
+Vay tiền không tự động là xấu. Điều quan trọng là hiểu mục đích vay, tổng chi phí, khả năng trả và rủi ro nếu thu nhập thay đổi. Khoản vay có thể tạo áp lực nếu số tiền trả hàng tháng làm thiếu tiền cho nhu cầu thiết yếu.
+
+2. ĐỌC KỸ ĐIỀU KHOẢN
+Trước khi vay, cần xem số tiền gốc, lãi suất, cách tính lãi, thời hạn, lịch trả, phí hồ sơ, phí quản lý, phí trả trước hạn, phí chậm trả và điều kiện thay đổi lãi suất.
+Phân biệt lãi suất cố định và lãi suất thay đổi. Lãi suất quảng cáo có thể chỉ áp dụng trong thời gian ưu đãi. Hãy hỏi tổng số tiền phải trả trong toàn bộ kỳ vay và yêu cầu bảng minh họa bằng văn bản.
+Không ký hợp đồng nếu chưa hiểu nghĩa vụ hoặc có điều khoản chưa được giải thích. Chỉ giao dịch với đơn vị hợp pháp và xác minh thông tin qua kênh chính thức.
+
+3. THEO DÕI CÁC KHOẢN NỢ
+Với mỗi khoản nợ, ghi số dư gốc, lãi suất, số tiền tối thiểu, ngày đến hạn, thời hạn còn lại, phí và trạng thái thanh toán. Tổng hợp danh sách giúp tránh bỏ sót ngày thanh toán.
+Thanh toán tối thiểu đúng hạn theo hợp đồng là điều quan trọng để tránh phí phạt và hậu quả tín dụng. Tuy nhiên, chỉ trả tối thiểu có thể khiến thời gian trả nợ kéo dài và tổng lãi tăng. Cần xem bảng tính và điều khoản cụ thể.
+Không nên bỏ qua thông báo từ bên cho vay. Nếu có sai lệch, yêu cầu bảng đối chiếu dư nợ và lưu lại bằng chứng trao đổi.
+
+4. ĐÁNH GIÁ KHẢ NĂNG TRẢ NỢ
+So sánh tổng nghĩa vụ trả nợ hàng tháng với thu nhập thực nhận và chi phí thiết yếu. Không có một tỷ lệ duy nhất phù hợp cho tất cả. Người có người phụ thuộc, thu nhập không ổn định hoặc chi phí y tế cao cần thận trọng hơn.
+Hãy thử kịch bản thu nhập giảm hoặc lãi suất tăng nếu khoản vay có lãi suất thay đổi. Nếu chỉ cần một biến động nhỏ đã khiến không thể trả các khoản thiết yếu, khoản vay có thể vượt khả năng chịu đựng.
+Không vay chỉ dựa trên việc tổ chức cho vay chấp thuận hạn mức. Hạn mức được cấp không đồng nghĩa người vay nên sử dụng hết.
+
+5. PHƯƠNG PHÁP TRẢ NỢ LÃI SUẤT CAO
+Phương pháp này ưu tiên khoản nợ có lãi suất cao nhất. Người vay tiếp tục trả mức tối thiểu cho các khoản khác, sau đó dùng tiền dư để trả thêm vào khoản có lãi suất cao nhất.
+Ưu điểm là có thể giảm tổng chi phí lãi nếu các điều kiện khoản vay tương đương và không có phí trả trước đáng kể. Cần kiểm tra điều khoản từng khoản vay trước khi trả thêm.
+
+6. PHƯƠNG PHÁP SNOWBALL
+Phương pháp snowball ưu tiên khoản nợ có số dư nhỏ nhất. Người vay trả tối thiểu các khoản khác và tập trung tiền dư vào khoản nhỏ nhất. Khi khoản đó được tất toán, chuyển số tiền đang trả sang khoản tiếp theo.
+Ưu điểm là có thể tạo cảm giác tiến bộ vì nhanh chóng đóng được một khoản nợ. Nhược điểm là tổng tiền lãi có thể cao hơn phương pháp ưu tiên lãi suất nếu khoản nhỏ có lãi thấp.
+Hai phương pháp không loại trừ việc thanh toán tối thiểu đúng hạn cho mọi khoản. Việc lựa chọn phụ thuộc vào chi phí, động lực và điều kiện hợp đồng.
+
+7. THẺ TÍN DỤNG
+Thẻ tín dụng cho phép chi tiêu trước và thanh toán sau theo hạn mức và điều kiện của tổ chức phát hành. Đây không phải thu nhập bổ sung.
+Cần hiểu ngày sao kê, ngày đến hạn, số tiền thanh toán toàn bộ, khoản thanh toán tối thiểu, lãi suất và phí. Thanh toán toàn bộ dư nợ đúng hạn có thể giúp tránh lãi mua sắm nếu đáp ứng điều kiện miễn lãi của thẻ. Rút tiền mặt từ thẻ thường có thể phát sinh phí và lãi theo điều kiện riêng.
+Không nên sử dụng thẻ để chi vượt khả năng thanh toán. Kiểm tra giao dịch thường xuyên và khóa thẻ qua kênh chính thức nếu nghi ngờ bị lộ thông tin.
+
+8. KHI GẶP KHÓ KHĂN TRẢ NỢ
+Nếu biết trước không thể thanh toán đúng hạn, hãy liên hệ bên cho vay sớm, hỏi số dư chính xác và các phương án hỗ trợ hợp pháp. Đọc kỹ mọi thỏa thuận điều chỉnh kỳ hạn, cơ cấu khoản vay hoặc phí phát sinh.
+Không im lặng, không cung cấp OTP/PIN cho người tự xưng là nhân viên thu hồi nợ, và không vay nóng chi phí cao để trả khoản cũ mà không có kế hoạch. Ghi lại nội dung trao đổi, ngày giờ và tài liệu nhận được.
+
+9. CẢNH GIÁC LỪA ĐẢO
+Cẩn thận với quảng cáo vay không cần kiểm tra, yêu cầu chuyển phí trước, cam kết xóa nợ, hứa chắc chắn duyệt vay hoặc yêu cầu cài ứng dụng không rõ nguồn. Không chia sẻ mật khẩu, mã OTP, PIN hoặc thông tin đăng nhập ngân hàng.
+Nếu nhận được yêu cầu chuyển tiền khẩn cấp, hãy dừng lại và xác minh qua số điện thoại hoặc website chính thức, không dùng số liên hệ trong tin nhắn đáng ngờ.
+
+10. VÍ DỤ MINH HỌA
+Bạn E có hai khoản nợ: khoản A dư nợ 8.000.000 đồng, lãi suất giả định 18%/năm; khoản B dư nợ 3.000.000 đồng, lãi suất giả định 10%/năm. E vẫn phải thanh toán tối thiểu đúng hạn cho cả hai.
+Nếu ưu tiên lãi suất cao, E tập trung tiền trả thêm vào A. Nếu ưu tiên snowball, E tập trung vào B để nhanh chóng tất toán một khoản. Chưa thể kết luận cách nào tốt hơn nếu chưa biết phí, lịch trả, cách tính lãi và điều kiện hợp đồng.
+Các con số lãi suất chỉ là ví dụ giả định, không đại diện cho sản phẩm vay hiện hành.
+
+11. CÂU HỎI THƯỜNG GẶP
+Có nên vay khoản mới để trả khoản cũ? Chỉ cân nhắc sau khi so sánh tổng chi phí, điều kiện và khả năng trả; không vay mới một cách vội vàng.
+Có nên trả hết khoản nợ nhỏ trước? Có thể dùng snowball nếu cần động lực, nhưng hãy so sánh với phương pháp lãi suất cao.
+Có nên chỉ trả tối thiểu thẻ tín dụng? Cần tuân thủ hợp đồng, nhưng chỉ trả tối thiểu có thể làm tăng tổng lãi và kéo dài thời gian trả.
+Làm gì khi bị gọi đòi nợ đáng ngờ? Không cung cấp thông tin nhạy cảm; xác minh với tổ chức cho vay qua kênh chính thức và lưu bằng chứng.
+
+TỪ KHÓA: quản lý nợ, khoản vay, lãi suất, dư nợ, thẻ tín dụng, ngày đến hạn, snowball, trả nợ lãi suất cao, phí chậm trả.

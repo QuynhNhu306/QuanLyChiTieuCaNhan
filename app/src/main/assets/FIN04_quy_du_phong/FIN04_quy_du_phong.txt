@@ -1,0 +1,52 @@
+FIN04 - QUỸ DỰ PHÒNG KHẨN CẤP
+Tài liệu kiến thức mở rộng phục vụ xây dựng hệ thống RAG
+
+1. KHÁI NIỆM
+Quỹ dự phòng khẩn cấp là khoản tiền riêng dành cho tình huống bất ngờ và cần thiết, chẳng hạn mất việc, giảm thu nhập, sửa chữa khẩn cấp, sự cố gia đình hoặc chi phí y tế ngoài dự kiến. Quỹ giúp giảm nhu cầu vay nợ gấp hoặc bán tài sản trong thời điểm bất lợi.
+Quỹ dự phòng khác với tiền dành cho kỳ nghỉ, mua điện thoại hoặc các khoản đã biết trước. Chi phí có thể dự đoán như học phí, bảo hiểm và bảo dưỡng định kỳ nên được lập quỹ riêng.
+
+2. XÁC ĐỊNH CHI PHÍ THIẾT YẾU
+Khi tính quy mô quỹ, tập trung vào chi phí cần để duy trì cuộc sống: nhà ở, thực phẩm cơ bản, điện nước, đi lại cần thiết, chăm sóc người phụ thuộc, bảo hiểm và khoản trả nợ tối thiểu.
+Không nhất thiết đưa toàn bộ chi phí giải trí, mua sắm hoặc du lịch vào phép tính. Tuy nhiên, mỗi gia đình có hoàn cảnh riêng nên cần xác định các khoản thật sự không thể bỏ.
+Nên sử dụng chi phí thiết yếu thực tế trung bình, không dùng tháng chi tiêu bất thường cao hoặc một con số ước lượng thiếu căn cứ.
+
+3. QUY MÔ QUỸ DỰ PHÒNG
+Một mốc tham khảo phổ biến là chi phí thiết yếu từ 3 đến 6 tháng. Đây không phải yêu cầu bắt buộc. Người có thu nhập thất thường, làm việc tự do, có người phụ thuộc hoặc khó tìm việc mới có thể cần mức cao hơn. Người có nguồn thu ổn định và ít nghĩa vụ có thể bắt đầu với mục tiêu nhỏ hơn.
+Công thức: quỹ mục tiêu = chi phí thiết yếu hàng tháng × số tháng muốn dự phòng.
+Ví dụ chi phí thiết yếu là 6.000.000 đồng/tháng. Mức 3 tháng tương đương 18.000.000 đồng; mức 6 tháng tương đương 36.000.000 đồng.
+Đây là cách ước tính để lập kế hoạch, không phải lời khuyên rằng mọi người đều phải có đúng số tiền này.
+
+4. XÂY DỰNG QUỸ TỪNG BƯỚC
+Bắt đầu bằng mục tiêu nhỏ, chẳng hạn một tuần hoặc một tháng chi phí thiết yếu. Sau đó tăng dần theo khả năng.
+Có thể chuyển một khoản cố định mỗi tháng, dành một phần tiền thưởng hoặc thu nhập phát sinh, và chuyển phần tiết kiệm từ các khoản chi đã cắt giảm vào quỹ.
+Nếu thu nhập thấp hoặc đang có nợ, không nên ép đóng góp quá cao khiến không đủ tiền cho nhu cầu thiết yếu. Hãy lập kế hoạch cân bằng và ưu tiên nghĩa vụ đến hạn.
+Quỹ nên được tách khỏi tài khoản chi tiêu hàng ngày để giảm nguy cơ sử dụng nhầm, nhưng vẫn cần tiếp cận được khi có sự cố.
+
+5. NƠI GIỮ QUỸ
+Quỹ khẩn cấp ưu tiên an toàn và khả năng rút tiền. Trước khi chọn tài khoản hoặc sản phẩm, kiểm tra tổ chức cung cấp, điều kiện rút, phí, giới hạn giao dịch và quy định bảo hiểm tiền gửi áp dụng.
+Không nên đặt toàn bộ quỹ vào tài sản biến động mạnh, tài sản khó bán hoặc sản phẩm có thời gian khóa tiền dài. Lợi nhuận cao không phải tiêu chí duy nhất đối với tiền khẩn cấp.
+Có thể chia quỹ thành phần tiền có thể dùng ngay và phần còn lại ở sản phẩm dễ tiếp cận, tùy nhu cầu và điều kiện thực tế.
+
+6. KHI NÀO ĐƯỢC DÙNG QUỸ?
+Các trường hợp có thể phù hợp gồm mất việc hoặc giảm thu nhập đột ngột, sửa chữa khẩn cấp để duy trì sinh hoạt/công việc, chi phí y tế không dự kiến và sự cố gia đình cần xử lý ngay.
+Không nên dùng quỹ cho mua sắm theo cảm xúc, kỳ nghỉ đã lên kế hoạch, quà tặng không bắt buộc hoặc nâng cấp thiết bị khi thiết bị hiện tại vẫn dùng được.
+Trước khi rút quỹ, hãy tự hỏi: khoản chi có bất ngờ không, có cần thiết không, có thể trì hoãn không, và có nguồn tiền phù hợp khác không? Nếu sử dụng quỹ, ghi lại số tiền, lý do và kế hoạch bổ sung.
+
+7. BỔ SUNG SAU KHI SỬ DỤNG
+Sau biến cố, cập nhật lại số dư quỹ và tính số tiền cần bổ sung. Có thể tạm giảm một số mục tiêu tùy ý để ưu tiên khôi phục quỹ, nhưng vẫn cần bảo đảm các nhu cầu và nghĩa vụ cơ bản.
+Không nên tự trách khi phải dùng quỹ đúng mục đích. Quỹ được tạo ra chính để hỗ trợ những tình huống như vậy.
+
+8. QUỸ DỰ PHÒNG VÀ BẢO HIỂM
+Quỹ dự phòng và bảo hiểm có vai trò khác nhau. Bảo hiểm chuyển giao một số rủi ro theo hợp đồng và điều kiện được quy định. Quỹ dự phòng cung cấp tiền để xử lý chi phí phát sinh hoặc phần không được bảo hiểm chi trả.
+Cần đọc kỹ phạm vi bảo hiểm, điều khoản loại trừ, mức khấu trừ, thời gian chờ và quy trình yêu cầu quyền lợi. Không nên cho rằng có bảo hiểm thì không cần tiền dự phòng hoặc ngược lại.
+
+9. TÌNH HUỐNG MINH HỌA
+Bạn D có chi phí thiết yếu 5.500.000 đồng/tháng. D đặt mục tiêu quỹ 3 tháng, tương đương 16.500.000 đồng. Hiện D có 4.500.000 đồng nên còn thiếu 12.000.000 đồng.
+Nếu D dành 1.000.000 đồng mỗi tháng, cần khoảng 12 tháng để đạt mục tiêu, giả sử không rút quỹ và không tính lãi. Nếu D bị giảm thu nhập, có thể giảm mức đóng góp tạm thời và cập nhật thời hạn.
+Khi xe hỏng cần sửa để đi làm với chi phí 1.800.000 đồng, D có thể cân nhắc sử dụng quỹ nếu đây là sự cố cần thiết, sau đó lập kế hoạch bổ sung.
+
+10. ĐÁNH GIÁ LẠI
+Rà soát quỹ mỗi 3–6 tháng hoặc khi thay đổi công việc, nơi ở, số người phụ thuộc, chi phí sinh hoạt hay nghĩa vụ nợ. Nếu chi phí thiết yếu tăng, mục tiêu quỹ cũng cần được điều chỉnh.
+Câu hỏi tự kiểm tra: Chi phí thiết yếu mỗi tháng là bao nhiêu? Quỹ hiện có đủ trang trải bao lâu? Tiền có dễ rút không? Những tình huống nào được phép dùng? Sau khi rút sẽ bổ sung như thế nào?
+
+TỪ KHÓA: quỹ dự phòng, quỹ khẩn cấp, chi phí thiết yếu, mất việc, giảm thu nhập, chi phí bất ngờ, bảo hiểm, thanh khoản.

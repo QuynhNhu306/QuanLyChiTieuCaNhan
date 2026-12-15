@@ -1,0 +1,59 @@
+FIN06 - LẬP KẾ HOẠCH MỤC TIÊU TÀI CHÍNH
+Tài liệu kiến thức mở rộng phục vụ xây dựng hệ thống RAG
+
+1. MỤC TIÊU TÀI CHÍNH LÀ GÌ?
+Mục tiêu tài chính là kết quả về tiền bạc mà một người muốn đạt trong thời hạn nhất định. Ví dụ: có quỹ dự phòng, đóng học phí, mua máy tính, trả hết khoản nợ, tích lũy mua xe hoặc chuẩn bị cho một kế hoạch dài hạn.
+Mục tiêu rõ ràng giúp biến mong muốn chung thành kế hoạch có thể theo dõi. Thay vì ghi “muốn tiết kiệm nhiều hơn”, hãy ghi số tiền, thời điểm và lý do cần đạt.
+
+2. PHÂN LOẠI THEO THỜI GIAN
+Mục tiêu ngắn hạn thường có thời gian dưới một năm, ví dụ đóng học phí kỳ tới hoặc mua thiết bị cần thiết.
+Mục tiêu trung hạn có thể kéo dài từ một đến vài năm, ví dụ tích lũy mua xe hoặc chuẩn bị học chương trình mới.
+Mục tiêu dài hạn thường kéo dài nhiều năm, ví dụ mua nhà hoặc chuẩn bị tài chính cho giai đoạn nghỉ hưu.
+Các mốc này chỉ có tính tham khảo. Điều quan trọng là thời hạn thực tế và mức độ ưu tiên.
+
+3. NGUYÊN TẮC SMART
+Specific: mục tiêu cụ thể.
+Measurable: đo lường được bằng số tiền hoặc tiến độ.
+Achievable: có thể đạt với thu nhập và chi phí hiện tại.
+Relevant: phù hợp với nhu cầu và ưu tiên.
+Time-bound: có thời hạn hoàn thành.
+Ví dụ: “Tích lũy 15.000.000 đồng trong 10 tháng để mua máy tính học tập” rõ ràng hơn “tiết kiệm để mua máy tính”.
+
+4. TÍNH SỐ TIỀN CẦN TÍCH LŨY
+Số tiền còn thiếu = mục tiêu - số tiền hiện có.
+Số tiền cần dành mỗi kỳ = số tiền còn thiếu / số kỳ còn lại.
+Ví dụ mục tiêu 20.000.000 đồng, hiện có 5.000.000 đồng, còn 10 tháng. Cần tích lũy 15.000.000 đồng, tương đương 1.500.000 đồng mỗi tháng nếu chia đều và không tính lãi.
+Nếu khoản cần dành vượt khả năng, có thể kéo dài thời hạn, giảm mục tiêu, tăng thu nhập hoặc điều chỉnh khoản chi linh hoạt. Không nên bỏ qua nhu cầu thiết yếu để đạt con số đặt ra.
+
+5. ƯU TIÊN NHIỀU MỤC TIÊU
+Khi có nhiều mục tiêu, phân loại theo mức độ cấp thiết, hậu quả nếu chậm và ý nghĩa đối với cuộc sống. Quỹ dự phòng và nghĩa vụ nợ đến hạn thường cần được xem xét trước các mục tiêu mua sắm không cấp thiết.
+Mỗi mục tiêu cần có số tiền riêng, thời hạn và tiến độ. Không dùng cùng một khoản tiền để tính là đã đạt nhiều mục tiêu khác nhau.
+Có thể chia mục tiêu lớn thành các mốc nhỏ. Ví dụ mục tiêu 12.000.000 đồng có thể chia thành bốn mốc 3.000.000 đồng để dễ theo dõi.
+
+6. THEO DÕI TIẾN ĐỘ
+Cập nhật số tiền đã tích lũy, số tiền còn thiếu và số tháng còn lại. Tỷ lệ hoàn thành = số tiền đã tích lũy / mục tiêu × 100%.
+Nếu tiến độ chậm hơn kế hoạch, xác định nguyên nhân: thu nhập giảm, chi phí tăng, mục tiêu ban đầu quá cao hay có khoản phát sinh. Sau đó điều chỉnh có chủ đích.
+Không nên chỉ nhìn tỷ lệ phần trăm. Cần xem cả thời hạn còn lại và số tiền phải dành mỗi kỳ để biết mục tiêu còn khả thi không.
+
+7. MỤC TIÊU VÀ NGÂN SÁCH
+Mục tiêu tài chính phải được kết nối với ngân sách hàng tháng. Nếu muốn dành 1.500.000 đồng mỗi tháng, khoản đó cần xuất hiện trong kế hoạch phân bổ tiền.
+Khi thu nhập tăng, có thể tăng mức đóng góp. Khi thu nhập giảm, có thể tạm giảm hoặc điều chỉnh thời hạn. Không nên vay với chi phí cao chỉ để giữ nguyên thời hạn của một mục tiêu không cấp thiết.
+Mục tiêu cần được rà soát khi có thay đổi lớn như chuyển nhà, thay đổi công việc, lập gia đình hoặc phát sinh trách nhiệm chăm sóc.
+
+8. TÌNH HUỐNG MINH HỌA
+Bạn F muốn có 10.000.000 đồng để đóng học phí sau 8 tháng. F đã có 2.000.000 đồng, nên còn thiếu 8.000.000 đồng. Mức cần tích lũy là 1.000.000 đồng mỗi tháng.
+Sau hai tháng, F mới tích lũy được 1.500.000 đồng thay vì 2.000.000 đồng theo kế hoạch. F cần tính lại số tiền còn thiếu là 6.500.000 đồng và số tháng còn lại là 6, tương đương khoảng 1.083.334 đồng mỗi tháng. Nếu không thể tăng mức tiết kiệm, F cần tìm phương án khác như kéo dài thời gian hoặc điều chỉnh nguồn tiền.
+Đây là ví dụ tính toán đơn giản, chưa tính lãi, phí hoặc thay đổi học phí.
+
+9. MỤC TIÊU DÀI HẠN VÀ RỦI RO
+Với mục tiêu dài hạn, cần cân nhắc lạm phát, biến động thu nhập và thay đổi hoàn cảnh. Không nên giả định giá cả và thu nhập sẽ giữ nguyên trong nhiều năm.
+Nếu cân nhắc sản phẩm đầu tư, cần hiểu rủi ro mất vốn, thời gian nắm giữ, phí và mức độ phù hợp. Không dùng tiền cần thiết trong ngắn hạn cho sản phẩm biến động mạnh nếu không thể chịu được tổn thất.
+Tài liệu này hướng dẫn lập mục tiêu và tính toán tiết kiệm, không đưa ra khuyến nghị mua bán sản phẩm đầu tư cụ thể.
+
+10. CÂU HỎI THƯỜNG GẶP
+Mục tiêu có thể thay đổi không? Có, khi hoàn cảnh hoặc ưu tiên thay đổi.
+Nếu không đạt đúng hạn thì sao? Tính lại phần còn thiếu, xem xét kéo dài thời hạn hoặc điều chỉnh mục tiêu.
+Có nên đặt nhiều mục tiêu cùng lúc? Có thể, nhưng cần ưu tiên và bảo đảm tổng mức đóng góp không vượt khả năng.
+Làm sao biết mục tiêu khả thi? So sánh số tiền cần dành mỗi kỳ với thu nhập, chi phí thiết yếu và nghĩa vụ nợ.
+
+TỪ KHÓA: mục tiêu tài chính, SMART, mục tiêu ngắn hạn, trung hạn, dài hạn, tiến độ tiết kiệm, số tiền còn thiếu, kế hoạch tài chính.

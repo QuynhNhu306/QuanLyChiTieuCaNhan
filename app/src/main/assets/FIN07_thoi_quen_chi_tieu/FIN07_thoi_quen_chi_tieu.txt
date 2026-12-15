@@ -1,0 +1,55 @@
+FIN07 - THÓI QUEN CHI TIÊU VÀ HÀNH VI TÀI CHÍNH
+Tài liệu kiến thức mở rộng phục vụ xây dựng hệ thống RAG
+
+1. HÀNH VI CHI TIÊU
+Hành vi chi tiêu là cách một người đưa ra quyết định mua sắm và sử dụng tiền. Hành vi này chịu ảnh hưởng bởi thói quen, cảm xúc, bạn bè, quảng cáo, khuyến mãi, mạng xã hội và sự thuận tiện của thanh toán điện tử.
+Hiểu hành vi giúp người dùng nhận ra vì sao một khoản chi xuất hiện, thay vì chỉ nhìn số tiền sau khi đã mua. Không phải mọi khoản mua theo cảm xúc đều gây hậu quả, nhưng việc lặp lại thường xuyên và vượt ngân sách có thể làm giảm khả năng tiết kiệm.
+
+2. MUA SẮM THEO CẢM XÚC
+Một người có thể mua sắm khi buồn chán, căng thẳng, lo lắng hoặc muốn tự thưởng. Trước khi mua món hàng không thiết yếu, có thể tạm dừng 24 giờ, ghi lại lý do muốn mua và xem lại sau khi cảm xúc ổn định.
+Hãy tự hỏi: Mình có thật sự cần sản phẩm không? Có món thay thế đang dùng được không? Khoản chi có ảnh hưởng mục tiêu tiết kiệm không? Nếu không mua hôm nay, có hậu quả gì không?
+Nếu việc mua sắm gây căng thẳng tài chính lặp lại, có thể đặt giới hạn danh mục, tắt thông báo mua hàng hoặc nhờ người đáng tin cậy hỗ trợ kiểm tra kế hoạch.
+
+3. HIỆU ỨNG KHUYẾN MÃI
+Giảm giá không đồng nghĩa với tiết kiệm nếu người mua không cần sản phẩm. Cần xem giá cuối cùng, phí giao hàng, điều kiện đổi trả, chất lượng và số lượng thực sự cần.
+Khuyến mãi mua nhiều có thể khiến tổng tiền thanh toán cao hơn dự định. Không nên mua thêm chỉ để đạt ngưỡng miễn phí giao hàng hoặc nhận quà nếu món hàng không cần thiết.
+Nên so sánh giá theo cùng đơn vị đo và kiểm tra giá ở nhiều nhà cung cấp đáng tin cậy. Cẩn thận với giá gốc bị nâng cao hoặc thời hạn khuyến mãi giả tạo tạo áp lực mua nhanh.
+
+4. CÁC KHOẢN CHI NHỎ LẶP LẠI
+Cà phê, đồ ăn vặt, phí ứng dụng, giao hàng và dịch vụ đăng ký có thể tạo thành tổng đáng kể. Hãy cộng theo tuần hoặc tháng thay vì đánh giá từng giao dịch riêng lẻ.
+Ví dụ chi 20.000 đồng cho đồ uống trong 20 ngày tương đương 400.000 đồng/tháng. Điều này không có nghĩa phải bỏ hoàn toàn khoản chi, mà người dùng cần quyết định khoản đó có xứng đáng với ưu tiên của mình không.
+Kiểm tra các dịch vụ tự động gia hạn, thời điểm tính phí và cách hủy. Không để dịch vụ ít dùng tiếp tục trừ tiền chỉ vì quên.
+
+5. THIẾT LẬP RÀO CẢN TÍCH CỰC
+Có thể xóa thông tin thẻ đã lưu trên trang mua sắm, tắt thông báo khuyến mãi, đặt giới hạn danh mục, lập danh sách trước khi đi siêu thị và tránh mua hàng khi đang mệt hoặc chịu áp lực.
+Đặt quy tắc chờ trước khi mua món hàng vượt một mức tiền tự chọn. Với khoản lớn, hãy so sánh nhiều lựa chọn và kiểm tra ngân sách trước khi quyết định.
+Rào cản nên hỗ trợ lựa chọn có suy nghĩ, không gây khó khăn cho việc mua nhu yếu phẩm hoặc xử lý trường hợp khẩn cấp.
+
+6. ẢNH HƯỞNG CỦA MẠNG XÃ HỘI
+Hình ảnh về lối sống, du lịch, thời trang và thiết bị mới có thể tạo cảm giác cần phải chi tiêu để không bị tụt lại. Tuy nhiên, nội dung trên mạng không phản ánh đầy đủ thu nhập, nợ, hỗ trợ gia đình hoặc hoàn cảnh của người đăng.
+Không nên so sánh khả năng tài chính của mình với hình ảnh được chọn lọc của người khác. Hãy đánh giá quyết định dựa trên ngân sách và mục tiêu cá nhân.
+
+7. THÓI QUEN TÀI CHÍNH TỐT
+Ghi chép giao dịch đều đặn; xem ngân sách hàng tuần; tiết kiệm theo kế hoạch; thanh toán hóa đơn đúng hạn; đọc điều khoản trước khi vay; kiểm tra sao kê; và cập nhật mục tiêu khi hoàn cảnh thay đổi.
+Nên bắt đầu bằng một thay đổi nhỏ có thể duy trì, ví dụ kiểm tra giao dịch mỗi tối hoặc xem danh mục chi vào Chủ nhật. Thói quen ổn định thường hiệu quả hơn một kế hoạch quá nghiêm khắc chỉ duy trì được vài ngày.
+
+8. THANH TOÁN SỐ VÀ KIỂM SOÁT
+Ví điện tử, thẻ và thanh toán một chạm giúp giao dịch thuận tiện nhưng có thể khiến người dùng ít cảm nhận số tiền đã chi. Nên bật thông báo giao dịch, kiểm tra lịch sử và ghi nhận chi tiêu vào ứng dụng quản lý.
+Không chia sẻ mật khẩu, mã OTP, PIN hoặc mã xác thực. Dùng mật khẩu mạnh, khóa thiết bị và chỉ cài ứng dụng từ nguồn chính thức. Khi phát hiện giao dịch lạ, liên hệ tổ chức tài chính qua kênh chính thức ngay.
+
+9. TÌNH HUỐNG MINH HỌA
+Bạn G thường đặt đồ ăn vì thấy mã giảm giá. Mỗi lần đặt, G chi 75.000 đồng. Nếu đặt 12 lần trong tháng, tổng là 900.000 đồng. G nhận thấy mình chỉ định chi khoảng 500.000 đồng cho ăn ngoài.
+G có thể đặt giới hạn số lần, chuẩn bị một số bữa ăn tại nhà và chỉ dùng mã giảm giá khi món ăn thực sự nằm trong kế hoạch. Mục tiêu không phải cấm đặt đồ ăn, mà là đưa quyết định về đúng ngân sách.
+Nếu G phải đặt đồ ăn vì lịch học hoặc công việc không cho phép nấu, cần xem đó là nhu cầu thực tế và điều chỉnh ngân sách phù hợp thay vì tự trách.
+
+10. CÂU HỎI TỰ ĐÁNH GIÁ
+Mình thường mua sắm khi có cảm xúc nào? Có dịch vụ nào đang trả phí nhưng không dùng? Có thường mua thêm để đạt khuyến mãi? Những khoản nhỏ nào lặp lại nhiều lần? Có thể thay đổi một thói quen nào trong tuần tới?
+Không cần thay đổi tất cả cùng lúc. Chọn một hành vi, theo dõi trong vài tuần và đánh giá tác động đến ngân sách.
+
+11. CÂU HỎI THƯỜNG GẶP
+Có nên ngừng hoàn toàn mua sắm giải trí không? Không nhất thiết. Hãy đặt hạn mức phù hợp và ưu tiên nhu cầu, nghĩa vụ.
+Mua hàng giảm giá có phải luôn tiết kiệm? Không. Chỉ tiết kiệm khi sản phẩm cần thiết và tổng chi phí thực sự thấp hơn lựa chọn phù hợp khác.
+Làm sao hạn chế mua theo cảm xúc? Tạm dừng trước khi mua, đặt quy tắc chờ, tắt thông báo và xem lại mục tiêu tài chính.
+Thanh toán không tiền mặt có làm chi nhiều hơn không? Sự tiện lợi có thể khiến một số người khó nhận biết tổng chi, vì vậy cần bật thông báo và theo dõi giao dịch.
+
+TỪ KHÓA: thói quen chi tiêu, mua sắm cảm xúc, khuyến mãi, chi phí nhỏ, mạng xã hội, thanh toán số, bảo mật tài chính, hành vi tài chính.

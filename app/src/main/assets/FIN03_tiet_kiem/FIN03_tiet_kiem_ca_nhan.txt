@@ -1,0 +1,53 @@
+FIN03 - TIẾT KIỆM CÁ NHÂN
+Tài liệu kiến thức mở rộng phục vụ xây dựng hệ thống RAG
+
+1. TIẾT KIỆM LÀ GÌ?
+Tiết kiệm là phần thu nhập được giữ lại để sử dụng trong tương lai thay vì chi tiêu ngay. Tiết kiệm hỗ trợ các mục tiêu như đóng học phí, mua thiết bị, sửa chữa nhà, chuẩn bị cho biến cố hoặc giảm phụ thuộc vào vay nợ.
+Tiết kiệm khác với đầu tư. Tiết kiệm thường ưu tiên bảo toàn vốn và khả năng tiếp cận tiền; đầu tư có thể biến động và có nguy cơ mất vốn. Không nên xem mọi sản phẩm có lợi nhuận là hình thức tiết kiệm an toàn.
+
+2. XÁC ĐỊNH MỤC TIÊU
+Mục tiêu nên có số tiền, thời hạn và lý do rõ ràng. Ví dụ tích lũy 9.000.000 đồng trong 9 tháng để mua máy tính học tập. Nếu bắt đầu từ 0 và không tính lãi, cần dành 1.000.000 đồng mỗi tháng.
+Số tiền cần tích lũy = mục tiêu - số tiền hiện có.
+Số tiền cần tiết kiệm mỗi kỳ = số tiền cần tích lũy / số kỳ còn lại.
+Nếu mục tiêu là 14.000.000 đồng, hiện có 2.000.000 đồng và còn 8 tháng, số tiền cần tích lũy là 12.000.000 đồng, tương đương 1.500.000 đồng mỗi tháng nếu chia đều và không tính lãi.
+Nếu mức tiết kiệm yêu cầu vượt khả năng, có thể kéo dài thời hạn, giảm mục tiêu, tăng thu nhập hoặc xem lại chi phí linh hoạt. Không nên bỏ qua nhu cầu thiết yếu hoặc nghĩa vụ nợ để đạt mục tiêu.
+
+3. TRẢ CHO BẢN THÂN TRƯỚC
+Có thể chuyển một khoản tiết kiệm ngay khi nhận thu nhập, trước khi chi cho mong muốn. Cách này biến tiết kiệm thành một phần ngân sách thay vì chỉ giữ lại số tiền còn dư.
+Nên bắt đầu với số tiền nhỏ nhưng duy trì đều đặn, sau đó tăng khi thu nhập cải thiện. Nếu thu nhập không ổn định, có thể tiết kiệm một tỷ lệ hoặc mức tối thiểu phù hợp, đồng thời bảo đảm đủ tiền cho hóa đơn và nghĩa vụ.
+Chuyển khoản tự động có thể hữu ích nhưng cần kiểm tra số dư và ngày thanh toán để tránh phí hoặc thiếu tiền.
+
+4. TÁCH TIỀN THEO MỤC ĐÍCH
+Nên phân biệt quỹ dự phòng khẩn cấp, tiền cho mục tiêu ngắn hạn và tiền dành cho chi phí định kỳ. Việc tách riêng giúp tránh dùng nhầm tiền học phí hoặc tiền bảo dưỡng xe cho mua sắm tùy ý.
+Có thể dùng tài khoản riêng hoặc mục tiêu riêng trong ứng dụng. Nếu chỉ có một tài khoản, cần theo dõi rõ số tiền được dành cho từng mục tiêu và tránh tính một khoản tiền cho nhiều mục tiêu cùng lúc.
+Tiền dự phòng cần ưu tiên khả năng tiếp cận. Tiền cho mục tiêu có thời hạn xác định có thể chọn kỳ hạn phù hợp sau khi hiểu điều kiện rút tiền.
+
+5. CHỌN NƠI GIỮ TIỀN
+Trước khi gửi tiền, cần kiểm tra tổ chức cung cấp có được cấp phép, điều kiện rút trước hạn, kỳ hạn, lãi suất, phí và quy định bảo hiểm tiền gửi áp dụng. Không nên chỉ nhìn vào lãi suất quảng cáo.
+Tiền cần dùng trong thời gian ngắn nên được giữ ở nơi dễ tiếp cận và ít biến động. Không nên đặt toàn bộ tiền khẩn cấp vào tài sản khó bán hoặc có giá trị thay đổi mạnh.
+Lãi suất và điều kiện sản phẩm có thể thay đổi theo thời điểm, ngân hàng và loại tiền gửi. Cần xác minh thông tin trực tiếp từ tổ chức cung cấp trước khi quyết định.
+
+6. LÃI ĐƠN VÀ LÃI KÉP
+Lãi đơn được tính trên số vốn gốc ban đầu. Lãi kép xảy ra khi tiền lãi được cộng vào vốn và các kỳ sau có thể tiếp tục tạo lãi trên phần đã cộng.
+Ví dụ minh họa: nếu gửi 10.000.000 đồng với lãi suất giả định 5%/năm, lãi đơn trong một năm là 500.000 đồng trước thuế, phí hoặc điều kiện khác. Đây chỉ là phép tính minh họa, không phải mức lãi suất hiện hành hay cam kết lợi nhuận.
+Kết quả thực tế phụ thuộc lãi suất, kỳ hạn, tần suất nhập lãi, thời điểm gửi/rút và điều khoản sản phẩm. Lãi suất cao không tự động đồng nghĩa lựa chọn tốt hơn.
+
+7. TIẾT KIỆM KHI THU NHẬP THẤP
+Khi thu nhập hạn chế, mục tiêu đầu tiên có thể chỉ là tạo thói quen và giữ lại một khoản nhỏ. Không nên đặt mức tiết kiệm khiến người dùng thiếu tiền ăn, nhà ở, thuốc men hoặc không trả được nghĩa vụ bắt buộc.
+Có thể bắt đầu bằng việc ghi chép chi tiêu, tìm một khoản ít giá trị có thể giảm, và chuyển số tiền đó vào mục tiêu. Nếu ngân sách đang thâm hụt, cần giải quyết nguyên nhân thâm hụt trước khi ép tăng tiết kiệm.
+Tiết kiệm không phải cuộc thi về số tiền. Tính đều đặn và phù hợp quan trọng hơn việc so sánh với người khác.
+
+8. ƯU TIÊN NHIỀU MỤC TIÊU
+Khi có nhiều mục tiêu, hãy phân loại theo mức độ cấp thiết, hậu quả nếu chậm và thời hạn. Quỹ dự phòng và nghĩa vụ nợ đến hạn thường cần được xem xét trước các mục tiêu mua sắm không cấp thiết.
+Mỗi mục tiêu cần có số tiền, thời hạn và tiến độ riêng. Không phân bổ cùng một đồng tiền cho nhiều mục tiêu trong bảng theo dõi.
+Nếu mục tiêu thay đổi, cập nhật số tiền cần tích lũy và thời gian còn lại. Điều chỉnh kế hoạch không phải thất bại; đó là phản ứng với hoàn cảnh mới.
+
+9. VÍ DỤ KẾ HOẠCH
+Bạn C muốn tiết kiệm 6.000.000 đồng trong 6 tháng để đóng học phí. C có sẵn 1.200.000 đồng. Số tiền còn thiếu là 4.800.000 đồng, tương đương 800.000 đồng mỗi tháng.
+Nếu tháng đầu C chỉ tiết kiệm được 500.000 đồng, cần tính lại số tiền còn thiếu và số tháng còn lại. C có thể tiết kiệm thêm ở các tháng sau nếu khả thi hoặc trao đổi để điều chỉnh thời điểm/mục tiêu. Không nên vay nóng chỉ để giữ đúng kế hoạch ban đầu.
+
+10. LỖI THƯỜNG GẶP
+Đặt mục tiêu không rõ thời hạn; tiết kiệm số tiền quá cao; để tiền mục tiêu chung với tiền chi tiêu; rút tiền tiết kiệm cho mua sắm không cần thiết; không cập nhật khi mục tiêu thay đổi; và nhầm tiết kiệm với đầu tư không có rủi ro.
+Câu hỏi tự kiểm tra: Mục tiêu là gì? Còn thiếu bao nhiêu? Mỗi tháng cần dành bao nhiêu? Tiền được giữ ở đâu? Có thể rút khi cần không? Điều kiện và phí là gì?
+
+TỪ KHÓA: tiết kiệm, mục tiêu tiết kiệm, lãi đơn, lãi kép, tiết kiệm định kỳ, tiền gửi, kỳ hạn, tiết kiệm ngắn hạn, tiết kiệm dài hạn.
