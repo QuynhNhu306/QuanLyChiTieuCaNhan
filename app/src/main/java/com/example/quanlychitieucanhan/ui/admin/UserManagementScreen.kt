@@ -71,9 +71,23 @@ fun UserManagementScreen(onBack: () -> Unit) {
                                 color = if (user.role == "ADMIN") Color(0xFFF39C12) else primaryBlue
                             )
                         }
-                        if (user.role != "ADMIN") {
-                            IconButton(onClick = { deleteTarget = user }) {
-                                Icon(Icons.Filled.Delete, null, tint = Color(0xFFE53935))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            IconButton(onClick = {
+                                scope.launch {
+                                    val newRole = if (user.role == "ADMIN") "USER" else "ADMIN"
+                                    repo.update(user.copy(role = newRole))
+                                }
+                            }) {
+                                Icon(
+                                    imageVector = if (user.role == "ADMIN") Icons.Filled.Person else Icons.Filled.AdminPanelSettings,
+                                    contentDescription = "Đổi vai trò",
+                                    tint = if (user.role == "ADMIN") primaryBlue else Color(0xFFF39C12)
+                                )
+                            }
+                            if (user.role != "ADMIN") {
+                                IconButton(onClick = { deleteTarget = user }) {
+                                    Icon(Icons.Filled.Delete, null, tint = Color(0xFFE53935))
+                                }
                             }
                         }
                     }
